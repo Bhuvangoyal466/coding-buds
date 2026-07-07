@@ -14,6 +14,124 @@ const EMAILJS_TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "temp
 const EMAILJS_PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "ykE6MPiOGmJw2EFzy";
 
 const defaultCountry = countries[0];
+const validCourseInterests = new Set(["scratch", "python", "web", "java"]);
+const validAgePattern = /^(?:[1-9]|1[0-8])$/;
+const validPhonePattern = /^\d{7,15}$/;
+
+function getValidatableElement(form: HTMLFormElement, name: string) {
+  const element = form.elements.namedItem(name);
+
+  if (element instanceof HTMLInputElement || element instanceof HTMLSelectElement || element instanceof HTMLTextAreaElement) {
+    return element;
+  }
+
+  return null;
+}
+
+function setFieldValidity(form: HTMLFormElement, name: string, message: string) {
+  const element = getValidatableElement(form, name);
+
+  if (!element) {
+    return;
+  }
+
+  element.setCustomValidity(message);
+
+  if (message) {
+    element.reportValidity();
+  }
+}
+
+function clearFieldValidity(form: HTMLFormElement, name: string) {
+  const element = getValidatableElement(form, name);
+
+  if (element) {
+    element.setCustomValidity("");
+  }
+}
+
+function getTrimmedValue(formData: FormData, name: string) {
+  return String(formData.get(name) || "").trim();
+}
+
+function normalizeDigits(value: string) {
+  return value.replace(/\D/g, "");
+}
+
+function validateContactForm(form: HTMLFormElement) {
+  const formData = new FormData(form);
+
+  const name = getTrimmedValue(formData, "name");
+  const email = getTrimmedValue(formData, "email");
+  const childAge = getTrimmedValue(formData, "child_age");
+  const courseInterest = getTrimmedValue(formData, "course_interest");
+  const phone = normalizeDigits(getTrimmedValue(formData, "phone"));
+  const message = getTrimmedValue(formData, "message");
+
+  ["name", "email", "child_age", "course_interest", "phone", "message"].forEach((field) => clearFieldValidity(form, field));
+
+  if (!name) {
+    setFieldValidity(form, "name", "Your name is required.");
+    return false;
+  }
+
+  if (name.length < 2) {
+    setFieldValidity(form, "name", "Your name must be at least 2 characters long.");
+    return false;
+  }
+
+  if (!email) {
+    setFieldValidity(form, "email", "Your email is required.");
+    return false;
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    setFieldValidity(form, "email", "Please enter a valid email address.");
+    return false;
+  }
+
+  if (!childAge) {
+    setFieldValidity(form, "child_age", "Child's age is required.");
+    return false;
+  }
+
+  if (!validAgePattern.test(childAge)) {
+    setFieldValidity(form, "child_age", "Please enter a valid age between 1 and 18.");
+    return false;
+  }
+
+  if (!courseInterest) {
+    setFieldValidity(form, "course_interest", "Course interest is required.");
+    return false;
+  }
+
+  if (!validCourseInterests.has(courseInterest)) {
+    setFieldValidity(form, "course_interest", "Please select a valid course.");
+    return false;
+  }
+
+  if (!phone) {
+    setFieldValidity(form, "phone", "Phone number is required.");
+    return false;
+  }
+
+  if (!validPhonePattern.test(phone)) {
+    setFieldValidity(form, "phone", "Please enter a valid phone number (7-15 digits).");
+    return false;
+  }
+
+  if (!message) {
+    setFieldValidity(form, "message", "Your message is required.");
+    return false;
+  }
+
+  if (message.length < 10) {
+    setFieldValidity(form, "message", "Your message must be at least 10 characters long.");
+    return false;
+  }
+
+  return true;
+}
 
 export function ContactSection() {
   const formRef = useRef<HTMLFormElement | null>(null);
@@ -66,45 +184,24 @@ export function ContactSection() {
     event.currentTarget.setCustomValidity(value.trim() ? "" : "This field is required.");
   }
 
-  function validateForm(form: HTMLFormElement) {
-    type ValidatableElement = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
-    type ValidatableField = {
-      element: ValidatableElement;
-      label: string;
-    };
+  function handleAgeInputChange(event: React.ChangeEvent<HTMLInputElement>) {
+    event.currentTarget.value = normalizeDigits(event.currentTarget.value).slice(0, 2);
+    event.currentTarget.setCustomValidity(event.currentTarget.value ? "" : "Child's age is required.");
+  }
 
-    const requiredFields: Array<{ name: string; label: string }> = [
-      { name: "name", label: "Your name" },
-      { name: "email", label: "Your email" },
-      { name: "child_age", label: "Child's age" },
-      { name: "course_interest", label: "Course interest" },
-      { name: "phone", label: "Phone number" },
-      { name: "message", label: "Your message" },
-    ];
+  function handleAgeBlur(event: React.FocusEvent<HTMLInputElement>) {
+    event.currentTarget.value = normalizeDigits(event.currentTarget.value).slice(0, 2);
+    event.currentTarget.setCustomValidity(validAgePattern.test(event.currentTarget.value) ? "" : "Please enter a valid age between 1 and 18.");
+  }
 
-    const elements: ValidatableField[] = [];
+  function handlePhoneInputChange(event: React.ChangeEvent<HTMLInputElement>) {
+    event.currentTarget.value = normalizeDigits(event.currentTarget.value).slice(0, 15);
+    event.currentTarget.setCustomValidity(event.currentTarget.value ? "" : "Phone number is required.");
+  }
 
-    for (const field of requiredFields) {
-      const element = form.elements.namedItem(field.name);
-
-      if (element instanceof HTMLInputElement || element instanceof HTMLSelectElement || element instanceof HTMLTextAreaElement) {
-        elements.push({ element, label: field.label });
-      }
-    }
-
-    elements.forEach(({ element }) => element.setCustomValidity(""));
-
-    for (const { element, label } of elements) {
-      const value = element.value.trim();
-
-      if (!value) {
-        element.setCustomValidity(`${label} is required.`);
-        element.reportValidity();
-        return false;
-      }
-    }
-
-    return form.checkValidity();
+  function handlePhoneBlur(event: React.FocusEvent<HTMLInputElement>) {
+    event.currentTarget.value = normalizeDigits(event.currentTarget.value).slice(0, 15);
+    event.currentTarget.setCustomValidity(validPhonePattern.test(event.currentTarget.value) ? "" : "Please enter a valid phone number (7-15 digits).");
   }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -112,8 +209,7 @@ export function ContactSection() {
 
     const form = event.currentTarget;
 
-    if (!validateForm(form)) {
-      form.reportValidity();
+    if (!validateContactForm(form)) {
       return;
     }
 
@@ -126,7 +222,7 @@ export function ContactSection() {
       const email = String(formData.get("email") || "").trim();
       const childAge = String(formData.get("child_age") || "").trim();
       const courseInterest = String(formData.get("course_interest") || "").trim();
-      const phone = `${selectedCountry.dialCode} ${String(formData.get("phone") || "").trim()}`.trim();
+      const phone = `${selectedCountry.dialCode} ${normalizeDigits(String(formData.get("phone") || "").trim())}`.trim();
       const message = String(formData.get("message") || "").trim();
 
       await emailjs.send(
@@ -209,7 +305,7 @@ export function ContactSection() {
             </div>
           </div>
 
-          <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
+          <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-5">
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="space-y-2">
                 <span className="text-sm font-medium text-slate-700">Your Name</span>
@@ -247,6 +343,8 @@ export function ContactSection() {
                   max={18}
                   required
                   inputMode="numeric"
+                  onBlur={handleAgeBlur}
+                  onChange={handleAgeInputChange}
                   className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-[#E8511A]"
                 />
               </label>
@@ -343,9 +441,8 @@ export function ContactSection() {
                   title="Please enter a valid phone number (7-15 digits)"
                   placeholder="Phone number"
                   autoComplete="tel"
-                  onInput={(e) => {
-                    e.currentTarget.value = e.currentTarget.value.replace(/\D/g, "");
-                  }}
+                  onBlur={handlePhoneBlur}
+                  onChange={handlePhoneInputChange}
                   className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-[#E8511A]"
                 />
               </div>
