@@ -13,7 +13,7 @@ const EMAILJS_SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "servic
 const EMAILJS_TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "template_r7wsth7";
 const EMAILJS_PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "ykE6MPiOGmJw2EFzy";
 
-const defaultCountry = countries[0];
+const defaultCountry = countries.find((country) => country.code === "IN") ?? countries[0];
 const validCourseInterests = new Set(["scratch", "python", "web", "java"]);
 const validAgePattern = /^(?:[1-9]|1[0-8])$/;
 const validPhonePattern = /^\d{7,15}$/;
