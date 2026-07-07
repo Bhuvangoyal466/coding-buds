@@ -360,6 +360,8 @@ export function ContactSection() {
                   <option value="python">Python for Teens</option>
                   <option value="web">Web Development</option>
                   <option value="java">Java Programming</option>
+                  <option value="ai">Artificial Intelligence (AI)</option>
+                  <option value="robotics">Robotics</option>
                 </select>
               </label>
             </div>
