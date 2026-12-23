@@ -1,0 +1,62 @@
+---
+import { Mail, MessageCircle, Send } from "@lucide/astro";
+import BrandIcon from "@/components/BrandIcon.astro";
+import Img from "@/components/Img.astro";
+import { courseLinks, site } from "@/lib/site";
+const socials = [
+  { name: "whatsapp", href: site.whatsapp, label: "WhatsApp" },
+  { name: "facebook", href: site.facebook, label: "Facebook" },
+  { name: "linkedinin", href: site.linkedin, label: "LinkedIn" },
+  { name: "instagram", href: site.instagram, label: "Instagram" },
+] as const;
+const quick = [["Home", "/#home"], ["Courses", "/#courses"], ["About", "/#about"], ["Contact", "/#contact"], ["Blogs", "/blogs"]];
+---
+<footer class="night text-white">
+  <div class="container-shell grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.7fr_0.8fr_1.1fr]">
+    <div>
+      <a href="/#home" class="inline-flex items-center gap-3">
+        <Img src="/assets/images/Updated logo.jpeg" alt="Coding Buds logo" class="h-16 w-16 rounded-full object-cover" sizes="64px" />
+        <span class="font-heading text-3xl font-bold">Coding Buds</span>
+      </a>
+      <p class="mt-5 max-w-sm text-sm leading-7 text-white/70">Live online coding classes for children aged {site.ages}. Join our community of young coders.</p>
+      <div class="mt-6 space-y-3 text-sm">
+        <a href={site.whatsapp} class="flex items-center gap-3 text-white/80 hover:text-white"><MessageCircle class="h-4 w-4 text-orange" />{site.phone}</a>
+        <a href={`mailto:${site.email}`} class="flex items-center gap-3 text-white/80 hover:text-white"><Mail class="h-4 w-4 text-orange" />{site.email}</a>
+      </div>
+    </div>
+    <div>
+      <h2 class="text-xl font-semibold">Quick Links</h2>
+      <ul class="mt-4 space-y-2.5 text-sm text-white/70">{quick.map(([l, h]) => <li><a href={h} class="hover:text-white">{l}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2 class="text-xl font-semibold">Courses</h2>
+      <ul class="mt-4 space-y-2.5 text-sm text-white/70">{courseLinks.map((c) => <li><a href={c.href} class="hover:text-white">{c.label}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2 class="text-xl font-semibold">Newsletter</h2>
+      <p class="mt-4 text-sm leading-7 text-white/70">Subscribe to get updates on new courses and coding tips for kids.</p>
+      <form id="newsletter" class="mt-4 flex flex-col gap-3" novalidate>
+        <label for="newsletter-email" class="sr-only">Your email</label>
+        <input id="newsletter-email" type="email" name="email_address" placeholder="Your email" autocomplete="email" class="rounded-full border border-white/15 bg-white/5 px-4 py-3 text-sm outline-none placeholder:text-white/45 focus:border-orange" />
+        <button type="submit" class="btn btn-primary"><Send class="h-4 w-4" />Subscribe</button>
+        <p id="newsletter-message" role="status" class="text-sm text-sun empty:hidden"></p>
+      </form>
+      <div class="mt-6 flex gap-3">
+        {socials.map((s) => <a href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} class="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-white/5 transition hover:-translate-y-1 hover:bg-white/15"><BrandIcon name={s.name} /></a>)}
+      </div>
+    </div>
+  </div>
+  <p class="border-t border-white/10 py-5 pb-24 text-center text-sm text-white/55 sm:pb-5">© {new Date().getFullYear()} Coding Buds. All Rights Reserved.</p>
+</footer>
+<script>
+  const form = document.getElementById("newsletter") as HTMLFormElement;
+  const input = document.getElementById("newsletter-email") as HTMLInputElement;
+  const out = document.getElementById("newsletter-message")!;
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = input.value.trim();
+    if (!email) out.textContent = "Please enter your email address.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) out.textContent = "Please enter a valid email address.";
+    else { out.textContent = "Thank you for subscribing. We will share coding tips and updates."; input.value = ""; }
+  });
+</script>

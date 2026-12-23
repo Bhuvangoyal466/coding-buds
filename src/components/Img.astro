@@ -1,0 +1,22 @@
+---
+import { Image } from "astro:assets";
+
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/images/*.{webp,jpg,jpeg,png}", { eager: true });
+
+interface Props { src: string; alt: string; class?: string; sizes?: string; priority?: boolean }
+const { src, alt, class: cls, sizes = "(min-width: 1024px) 50vw, 100vw", priority = false } = Astro.props;
+const name = decodeURIComponent(src.split("/").pop()!);
+const file = files[`../assets/images/${name}`];
+if (!file) throw new Error(`Image not found: ${src}`);
+const widths = [320, 640, 960, 1280].filter((w) => w < file.default.width).concat(Math.min(file.default.width, 1600));
+---
+<Image
+  src={file.default}
+  alt={alt}
+  class={cls}
+  widths={widths}
+  sizes={sizes}
+  quality={78}
+  loading={priority ? "eager" : "lazy"}
+  fetchpriority={priority ? "high" : "auto"}
+/>
