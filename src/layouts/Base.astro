@@ -3,6 +3,7 @@ import "@/styles/global.css";
 import Nav from "@/components/Nav.astro";
 import Footer from "@/components/Footer.astro";
 import BackToTop from "@/components/BackToTop.astro";
+import TrialDrawer from "@/components/TrialDrawer.astro";
 import { site } from "@/lib/site";
 
 interface Props { title?: string; description?: string; image?: string; schema?: object[] }
@@ -58,6 +59,7 @@ const graph = [
     <main id="main"><slot /></main>
     <Footer />
     <BackToTop />
+    <TrialDrawer />
     <script>
       const io = new IntersectionObserver(
         (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }),
