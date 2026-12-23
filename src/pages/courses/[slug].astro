@@ -1,0 +1,137 @@
+---
+import { CheckCircle2, Clock, Star, Users } from "@lucide/astro";
+import Base from "@/layouts/Base.astro";
+import Img from "@/components/Img.astro";
+import Cta from "@/components/course/Cta.astro";
+import Wave from "@/components/course/Wave.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import { courses, type Course } from "@/lib/courses";
+import content from "@/lib/course-content.json";
+import { site } from "@/lib/site";
+
+export function getStaticPaths() {
+  return courses.map((course) => ({ params: { slug: course.slug }, props: { course } }));
+}
+interface Props { course: Course }
+const { course } = Astro.props;
+const c = content[course.id];
+const after = courses[courses.findIndex((x) => x.id === course.id) + 1];
+const next = after ? { label: `Next: ${after.name}`, href: `/courses/${after.slug}` } : { label: "View All Courses", href: "/courses" };
+const schema = [{
+  "@type": "Course",
+  name: `${course.name} for ages ${course.ages}`,
+  description: c.metaDescription,
+  url: `${site.url}/courses/${course.slug}`,
+  provider: { "@id": `${site.url}/#organization` },
+  typicalAgeRange: course.ages.replace("–", "-"),
+  offers: { "@type": "Offer", category: "Paid" },
+  hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online" },
+}];
+---
+<Base title={`${c.metaTitle} | Coding Buds`} description={c.metaDescription} schema={schema}>
+  <section class="night text-white">
+    <div class="container-shell grid items-center gap-10 pt-14 pb-6 lg:grid-cols-2">
+      <div>
+        <p class="eyebrow eyebrow-light">Ages {course.ages}, {course.level.toLowerCase()}</p>
+        <h1 class="text-5xl font-bold leading-[0.95] sm:text-6xl">{course.name} {course.id === "web" || course.id === "ai" ? "course" : "programming"} for children</h1>
+        <p class="mt-6 max-w-lg text-lg leading-8 text-white/80">{c.intro}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/#contact" class="btn btn-primary">Book a Free Trial</a>
+          <a href="/courses" class="btn btn-ghost">View All Courses</a>
+        </div>
+        <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/75">
+          <li class="flex items-center gap-2"><Star class="h-4 w-4 fill-sun text-sun" />{site.rating} rating</li>
+          {course.sessions && <li class="flex items-center gap-2"><Clock class="h-4 w-4 text-sun" />{course.sessions}</li>}
+          <li class="flex items-center gap-2"><Users class="h-4 w-4 text-sun" />1:1 and groups of max 4</li>
+        </ul>
+      </div>
+      <Img src={course.image} alt={course.imageAlt} class="aspect-[4/3] w-full rounded-3xl object-cover" priority />
+    </div>
+    <Wave />
+  </section>
+
+  <section class="section-shell">
+    <div class="container-shell grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <SectionHeading eyebrow={`Why ${course.name}?`} title={c.whyTitle} />
+        {c.why.map((p) => <p class="mt-4 leading-8 text-slate-600">{p}</p>)}
+        <ul class="mt-6 space-y-3">
+          {c.points.map((p) => <li class="flex items-start gap-3 text-sm"><CheckCircle2 class="mt-0.5 h-5 w-5 shrink-0 text-orange" />{p}</li>)}
+        </ul>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {c.cards.map((card) => (
+          <div class="card p-5" data-reveal>
+            <span class="text-3xl">{card.icon}</span>
+            <h3 class="mt-3 text-xl font-bold text-navy">{card.title}</h3>
+            <p class="mt-1 text-sm leading-6 text-slate-600">{card.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-shell bg-white">
+    <div class="container-shell">
+      <SectionHeading eyebrow="Course Content" title="What your child will learn" description={c.topicsIntro} />
+      <div class="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+        {c.topics.map((t) => (
+          <div class="flex gap-4 border-t border-slate-200 py-5" data-reveal>
+            <span class="text-2xl">{t.emoji}</span>
+            <div><h3 class="text-xl font-bold text-navy">{t.title}</h3><p class="mt-1 text-sm leading-6 text-slate-600">{t.desc}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {c.projects.length > 0 && (
+    <section class="section-shell">
+      <div class="container-shell">
+        <SectionHeading eyebrow="Real Student Work" title="What children actually build" description={c.projectsIntro} />
+        <div class="mt-10 grid gap-6 md:grid-cols-2">
+          {c.projects.map((p) => (
+            <article class="card lift group overflow-hidden" data-reveal>
+              <div class="h-64 overflow-hidden"><Img src={p.image} alt={p.title} class="h-full w-full object-cover transition duration-500 group-hover:scale-105" /></div>
+              <div class="p-6">
+                <p class="text-xs font-semibold text-orange">{p.tag}</p>
+                <h3 class="mt-1 text-2xl font-bold text-navy">{p.title}</h3>
+                <p class="mt-2 text-sm leading-7 text-slate-600">{p.desc}</p>
+              </div>
+            </article>
+          ))}
+          {course.id === "python" && (
+            <figure class="card flex flex-col justify-center bg-soft p-8" data-reveal>
+              <blockquote class="font-heading text-2xl font-semibold leading-snug text-navy">“My son used to give up the moment something was hard. After six months of Python, he debugs his homework the way he debugs his code — methodically, without panic.”</blockquote>
+              <figcaption class="mt-4 text-sm text-slate-600">Parent of a Coding Buds student</figcaption>
+            </figure>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {c.builds.length > 0 && (
+    <section class="section-shell">
+      <div class="container-shell">
+        <SectionHeading eyebrow="What Students Build" title="Real programs, real logic" description={c.projectsIntro} />
+        <div class="mt-10 grid gap-4 sm:grid-cols-2">
+          {c.builds.map((b: { emoji: string; title: string; desc: string }) => (
+            <div class="card flex gap-4 p-5" data-reveal><span class="text-2xl">{b.emoji}</span><div><h3 class="text-xl font-bold text-navy">{b.title}</h3><p class="mt-1 text-sm text-slate-600">{b.desc}</p></div></div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section-shell bg-white">
+    <div class="container-shell">
+      <SectionHeading eyebrow="FAQ" title="Questions parents ask" />
+      <div class="mt-10 grid gap-x-10 lg:grid-cols-2">
+        {c.faqs.map((f) => <div class="border-t border-slate-200 py-5"><h3 class="text-xl font-bold text-navy">{f.q}</h3><p class="mt-2 text-sm leading-7 text-slate-600">{f.a}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <Cta title={c.ctaTitle} text={c.ctaText} next={next} />
+</Base>

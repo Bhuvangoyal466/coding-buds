@@ -1,0 +1,14 @@
+---
+interface Props { title: string; text: string; next?: { label: string; href: string } }
+const { title, text, next } = Astro.props;
+---
+<section class="night section-shell text-center text-white">
+  <div class="container-shell" data-reveal>
+    <h2 class="h2">{title}</h2>
+    <p class="mx-auto mt-4 max-w-xl text-lg leading-8 text-white/80">{text}</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/#contact" class="btn btn-primary">Book a Free Trial Class</a>
+      {next && <a href={next.href} class="btn btn-ghost">{next.label}</a>}
+    </div>
+  </div>
+</section>

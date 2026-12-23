@@ -1,0 +1,72 @@
+---
+import { Clock, Star, Users } from "@lucide/astro";
+import Base from "@/layouts/Base.astro";
+import Img from "@/components/Img.astro";
+import Cta from "@/components/course/Cta.astro";
+import Wave from "@/components/course/Wave.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import { courses } from "@/lib/courses";
+import { site } from "@/lib/site";
+const notes = { scratch: "Complete beginners", python: "After Scratch, or older starters", web: "Alongside or after Python", java: "Exam prep and CS foundations", ai: "Curious about how AI works" };
+---
+<Base title="All Courses | Coding Buds" description="Live coding courses for children aged 6–14: Scratch, Python, Web Development, Java and beginner AI. 1:1 and small groups of maximum 4.">
+  <section class="night text-center text-white">
+    <div class="container-shell pt-16 pb-6">
+      <p class="eyebrow eyebrow-light">All Courses</p>
+      <h1 class="text-5xl font-bold sm:text-6xl">Find the right course for your child</h1>
+      <p class="mx-auto mt-5 max-w-2xl text-lg leading-8 text-white/80">Every course is taught live, 1:1 or in small groups of maximum 4. Choose the path that fits your child's age and goals.</p>
+      <p class="mt-6 text-sm text-white/70">Ages {site.ages}, {site.students} students, {site.rating} parent rating</p>
+    </div>
+    <Wave />
+  </section>
+
+  <section class="section-shell pt-6!">
+    <div class="container-shell space-y-6">
+      {courses.map((c) => (
+        <article class="card group grid items-center gap-7 p-5 lg:grid-cols-[320px_1fr] lg:p-7" data-reveal>
+          <a href={`/courses/${c.slug}`} class="relative block overflow-hidden rounded-2xl" tabindex="-1" aria-hidden="true">
+            <Img src={c.image} alt={c.imageAlt} class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105" sizes="(min-width: 1024px) 320px, 100vw" />
+          </a>
+          <div>
+            <p class="text-sm font-semibold" style={`color:${c.color}`}>{c.subtitle}</p>
+            <h2 class="text-3xl font-bold text-navy"><a href={`/courses/${c.slug}`} class="hover:underline">{c.name}</a></h2>
+            <p class="mt-1 text-sm font-medium text-slate-500">Ages {c.ages}, {c.level.toLowerCase()}</p>
+            <p class="mt-3 leading-7 text-slate-600">{c.summary}</p>
+            <ul class="mt-3 flex flex-wrap gap-2 text-sm">{c.highlights.map((h) => <li class="rounded-lg bg-mist px-3 py-1.5">{h}</li>)}</ul>
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
+              <p class="flex flex-wrap gap-4 text-sm text-slate-600">
+                <span class="inline-flex items-center gap-1.5"><Star class="h-4 w-4 fill-sun text-sun" />{site.rating}</span>
+                {c.sessions && <span class="inline-flex items-center gap-1.5"><Clock class="h-4 w-4" />{c.sessions}</span>}
+                <span class="inline-flex items-center gap-1.5"><Users class="h-4 w-4" />Live 1:1 and small groups</span>
+              </p>
+              <div class="flex gap-2">
+                <a href="/#contact" class="btn btn-primary py-2.5!">Book Free Trial</a>
+                <a href={`/courses/${c.slug}`} class="btn btn-outline py-2.5!">Full Details</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-shell bg-white">
+    <div class="container-shell">
+      <SectionHeading eyebrow="Learning Pathway" title="Which course should my child start with?" description="Every child is different, and we're happy to advise at a free trial." />
+      <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {courses.map((c, i) => (
+          <li data-reveal>
+            <a href={`/courses/${c.slug}`} class="card lift block h-full border-t-4! p-5" style={`border-top-color:${c.color}`}>
+              <span class="font-heading text-3xl font-bold" style={`color:${c.color}`}>{i + 1}</span>
+              <h3 class="mt-2 text-xl font-bold text-navy">{c.name}</h3>
+              <p class="text-xs font-semibold text-slate-500">Ages {c.ages}</p>
+              <p class="mt-2 text-sm text-slate-600">{notes[c.id]}</p>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <Cta title="Not sure where to start?" text="Book a free trial and we'll recommend a course for your child's age and experience." />
+</Base>
