@@ -1,0 +1,17 @@
+---
+interface Props { items: string[] }
+const { items } = Astro.props;
+---
+<fieldset class="card checklist mt-10 p-6 sm:p-8">
+  <legend class="sr-only">Wizard checklist</legend>
+  <h3 class="mb-5 text-2xl font-bold text-navy">Wizard checklist: tick off each step!</h3>
+  <ul class="space-y-3">
+    {items.map((item) => (
+      <li><label class="flex cursor-pointer select-none items-center gap-4 rounded-xl border border-slate-100 px-4 py-3 text-sm hover:bg-slate-50 has-checked:text-slate-400 has-checked:line-through"><input type="checkbox" class="h-5 w-5 shrink-0 accent-[#00c97f]" />{item}</label></li>
+    ))}
+  </ul>
+  <p class="done mt-6 hidden rounded-2xl border border-green-300 bg-green-50 px-5 py-4 text-center font-heading text-lg font-semibold text-green-800">🎉 You completed every step! You're officially a Web Wizard! 🧙‍♂️✨</p>
+</fieldset>
+<style>
+  .checklist:not(:has(input:not(:checked))) .done { display: block; }
+</style>

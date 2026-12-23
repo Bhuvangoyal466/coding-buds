@@ -1,0 +1,31 @@
+---
+import { BookOpen, Brain, Lightbulb } from "@lucide/astro";
+import Base from "@/layouts/Base.astro";
+import Img from "@/components/Img.astro";
+import PostCards from "@/components/blog/PostCards.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import { blogPosts } from "@/lib/site-data";
+const pillars = [[Brain, "Why coding at 6 is not too early"], [BookOpen, "Scratch, Python, Web Dev and Java explained"], [Lightbulb, "Tips to keep children motivated at home"]] as const;
+---
+<Base title="Blogs | Coding Buds" description="Read the latest blogs from Coding Buds about coding for children, programming tips and educational content.">
+  <section class="section-shell pt-10!">
+    <div class="container-shell grid items-center gap-10 lg:grid-cols-[1fr_0.85fr]">
+      <div>
+        <p class="eyebrow">Coding Buds Blog</p>
+        <h1 class="text-5xl font-bold leading-none text-navy sm:text-6xl">Answers to every question parents ask about coding for children.</h1>
+        <p class="mt-6 max-w-xl text-lg leading-8 text-slate-600">Practical guides, honest advice and course breakdowns, written so you can make informed decisions about your child's coding education.</p>
+        <ul class="mt-6 space-y-3 text-sm font-medium">
+          {pillars.map(([Icon, label]) => <li class="flex items-center gap-3"><span class="grid h-9 w-9 place-items-center rounded-xl bg-soft"><Icon class="h-4 w-4 text-navy" /></span>{label}</li>)}
+        </ul>
+        <a href="/#contact" class="btn btn-primary mt-8">Book a Free Trial Class</a>
+      </div>
+      <Img src="/assets/images/blog.webp" alt="Children learning coding with blogs and tutorials" class="h-80 w-full rounded-3xl object-cover sm:h-112" priority />
+    </div>
+  </section>
+  <section id="blog" class="section-shell pt-0!">
+    <div class="container-shell">
+      <SectionHeading eyebrow="Latest Articles" title="Educational blog posts" description="Practical guides written for parents, with honest answers about coding education." />
+      <div class="mt-10"><PostCards posts={blogPosts} /></div>
+    </div>
+  </section>
+</Base>

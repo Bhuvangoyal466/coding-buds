@@ -1,0 +1,578 @@
+---
+import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Clock, Code2, Terminal, Zap } from "@lucide/astro";
+import Base from "@/layouts/Base.astro";
+import Checklist from "@/components/blog/Checklist.astro";
+import Screenshot from "@/components/blog/Screenshot.astro";
+import Instruction from "@/components/blog/Instruction.astro";
+import Code from "@/components/blog/Code.astro";
+import ExternalLink from "@/components/blog/ExternalLink.astro";
+
+const checklist = [
+  "I created my GitHub account",
+  "I pasted my code into Code to Webpage and copied the HTML",
+  "I created a new repository on GitHub",
+  "I created index.html and pasted my HTML code in",
+  "I enabled GitHub Pages and my site is LIVE! 🌐",
+];
+
+const relatedPosts = [
+  {
+    slug: "python-for-young-programmers",
+    title: "Why Python is Perfect for Young Programmers",
+    category: "Python",
+    excerpt: "Python's simple syntax makes it the ideal first text-based language for kids and teens aged 10 and above.",
+  },
+  {
+    slug: "building-your-first-website",
+    title: "Building Your First Website: A Teen's Guide",
+    category: "Web Development",
+    excerpt: "From personal portfolios to interactive games, web development lets teens bring ideas to life online.",
+  },
+  {
+    slug: "benefits-of-learning-to-code-early",
+    title: "The Benefits of Learning to Code at an Early Age",
+    category: "Education",
+    excerpt: "Early coding education builds critical thinking, creativity, and logical reasoning from a young age.",
+  },
+];
+
+  const green = "#00c97f";
+  const greenDim = "rgba(0,201,127,0.10)";
+  const greenBorder = "rgba(0,201,127,0.28)";
+  const blue = "#2D8EFF";
+  const blueDim = "rgba(45,142,255,0.10)";
+  const blueBorder = "rgba(45,142,255,0.28)";
+  const purple = "#a78bfa";
+  const purpleDim = "rgba(167,139,250,0.10)";
+  const purpleBorder = "rgba(167,139,250,0.28)";
+  const pink = "#f472b6";
+  const pinkDim = "rgba(244,114,182,0.10)";
+  const pinkBorder = "rgba(244,114,182,0.28)";
+  const orange = "#E8511A";
+  const orangeDim = "rgba(232,81,26,0.10)";
+  const orangeBorder = "rgba(232,81,26,0.28)";
+
+---
+<Base title="Put Your Webpage on the Internet – Web Wizard Tutorial | Coding Buds" description="A step-by-step guide for children to publish their Python code as a live website using GitHub Pages.">
+      {/* ── HERO ── */}
+      <section class="night pt-10 pb-0 text-white">
+        <div class="container-shell">
+          <a
+            href="/blogs"
+            class="mb-8 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm text-white/85 backdrop-blur-xl transition hover:bg-white/15"
+          >
+            <ArrowLeft class="h-4 w-4" />
+            Back to Blogs
+          </a>
+
+          <div class="max-w-4xl">
+            <p class="mb-4 text-sm font-semibold uppercase tracking-[0.28em] text-[#FFD600]">
+              Web Development · Tutorial
+            </p>
+            <h1 class="font-heading text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-6xl">
+              Put Your Webpage on the Internet!{" "}
+              <span class="inline-block animate-bounce">🧙‍♂️</span>
+            </h1>
+            <p class="mt-5 max-w-2xl text-lg leading-8 text-white/80">
+              You already wrote the code. Now the whole world gets to see it. Follow these five
+              wizard steps and your project will be live on the internet — for real!
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-6 text-sm text-white/65">
+              <span class="inline-flex items-center gap-2">
+                <CalendarDays class="h-4 w-4 text-[#FFD600]" />
+                July 2025
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <Clock class="h-4 w-4 text-[#FFD600]" />
+                10 min read
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <BookOpen class="h-4 w-4 text-[#FFD600]" />
+                Coding Buds
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <Code2 class="h-4 w-4 text-[#FFD600]" />
+                Ages 10–14
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Hero banner */}
+        <div class="container-shell mt-10">
+          <div class="overflow-hidden rounded-t-[2rem] bg-[#0d1630] p-8 sm:p-12">
+            <div class="flex flex-col items-center gap-6 text-center">
+              <div class="flex gap-4 text-6xl sm:text-7xl">
+                <span>✨</span>
+                <span>🌍</span>
+                <span>🚀</span>
+              </div>
+              <p class="font-heading text-2xl font-semibold text-white sm:text-3xl">
+                Coding Buds · Web Wizard Tutorial
+              </p>
+              <div class="flex flex-wrap justify-center gap-2 mt-2">
+                {[
+                  { label: "GitHub Account", color: "#00c97f", bg: "rgba(0,201,127,0.12)", border: "rgba(0,201,127,0.3)" },
+                  { label: "Code → HTML",    color: "#2D8EFF", bg: "rgba(45,142,255,0.12)", border: "rgba(45,142,255,0.3)" },
+                  { label: "Repository",     color: "#a78bfa", bg: "rgba(167,139,250,0.12)", border: "rgba(167,139,250,0.3)" },
+                  { label: "Upload File",    color: "#f472b6", bg: "rgba(244,114,182,0.12)", border: "rgba(244,114,182,0.3)" },
+                  { label: "Go Live 🌐",     color: "#E8511A", bg: "rgba(232,81,26,0.12)",   border: "rgba(232,81,26,0.3)"   },
+                ].map((pill, i) => (
+                  <span
+                    
+                    class="rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em]"
+                    style={`background:${pill.bg};color:${pill.color};border:1px solid ${pill.border}`}
+                  >
+                    {i + 1}. {pill.label}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── BODY ── */}
+      <section class="section-shell">
+        <div class="container-shell">
+          <div class="mx-auto max-w-3xl">
+
+            {/* Intro callout */}
+            <div class="mb-10 rounded-[1.5rem] border-l-4 border-[#E8511A] bg-[#fff7f4] px-6 py-5">
+              <p class="text-base font-medium leading-8 text-slate-700">
+                <span class="mr-2">🪄</span>
+                <strong>Hey, Coding Bud!</strong> You&rsquo;ve already written real Python code —
+                that&rsquo;s amazing! Now it&rsquo;s time to do something even cooler: put your
+                creation on the internet so anyone in the world can visit it. Follow each step and
+                you&rsquo;ll be a web wizard in no time! ⭐
+              </p>
+            </div>
+
+            {/* What you need */}
+            <div class="mb-12 rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-[0_4px_24px_rgba(15,28,56,0.06)]">
+              <h2 class="font-heading text-xl font-semibold text-[#1B2D5B] mb-4 flex items-center gap-2">
+                <Terminal class="h-5 w-5 text-[#E8511A]" />
+                What You&rsquo;ll Need
+              </h2>
+              <ul class="space-y-2 text-sm text-slate-600">
+                {[
+                  "A computer or laptop with internet",
+                  "Your Python code from class",
+                  "A parent's email address (for GitHub sign-up)",
+                  "About 15–20 minutes of wizard time 🧙‍♂️",
+                ].map((item) => (
+                  <li  class="flex items-start gap-3">
+                    <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#E8511A]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* ════════════════════════════════
+                STEP 1 — GitHub Account
+            ════════════════════════════════ */}
+            <article
+              id="step-01"
+              class="mb-4 overflow-hidden rounded-[2rem] border bg-white shadow-[0_8px_40px_rgba(15,28,56,0.07)]"
+              style={`border-color:${greenBorder}`}
+            >
+              <div class="flex items-center gap-4 border-b px-6 py-5" style={`background:${greenDim};border-color:${greenBorder}`}>
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl font-heading text-lg font-semibold" style={`background:${greenDim};border:2px solid ${greenBorder};color:${green}`}>01</div>
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-[0.22em]" style={`color:${green}`}>Step 1 of 5</p>
+                  <h2 class="font-heading text-2xl font-semibold text-[#1B2D5B]">🧙 Create Your GitHub Account</h2>
+                </div>
+              </div>
+              <div class="p-6">
+                <p class="mb-4 text-sm leading-7 text-slate-600">
+                  First, we need to create an account on a website called <strong style={`color:${green}`}>GitHub</strong>. Think of GitHub as a magic notebook in the sky where coders save all their work so it&rsquo;s never lost — and so they can share it with the world!
+                </p>
+                <div class="mb-4 rounded-[1rem] px-5 py-4 text-sm leading-7 text-slate-700" style={`background:${greenDim};border-left:4px solid ${green}`}>
+                  <span class="mr-2">🏠</span>
+                  <strong>Think of it like this:</strong> GitHub is like a giant library in the clouds. Your code is a book, and GitHub gives it a special shelf with your name on it. Anyone can find your book and read it!
+                </div>
+                <ol>
+                  <Instruction num={1} color={green} bg={greenDim} border={greenBorder}>
+                    Go to <ExternalLink href="https://github.com">github.com</ExternalLink> in your web browser.
+                  </Instruction>
+                  <Instruction num={2} color={green} bg={greenDim} border={greenBorder}>
+                    Click <strong>&ldquo;Sign up&rdquo;</strong> — it&rsquo;s totally free!
+                  </Instruction>
+                  <Instruction num={3} color={green} bg={greenDim} border={greenBorder}>
+                    Type in your <strong>email address</strong>. Ask a parent if you need help with this part.
+                  </Instruction>
+                  <Instruction num={4} color={green} bg={greenDim} border={greenBorder}>
+                    Pick a <strong>username</strong> — this is your wizard name! Make it fun but remember it. (Example: <Code>coder-sam</Code>)
+                  </Instruction>
+                  <Instruction num={5} color={green} bg={greenDim} border={greenBorder}>
+                    Create a <strong>password</strong> and keep it safe. Write it down somewhere!
+                  </Instruction>
+                  <Instruction num={6} color={green} bg={greenDim} border={greenBorder}>
+                    Click the big <strong style={`color:${green}`}>&ldquo;Create account&rdquo;</strong> button and follow the steps to finish signing up.
+                  </Instruction>
+                </ol>
+
+                <Screenshot src="/assets/images/wizard-01.webp" label="What you'll see — the Sign Up page" />
+                <Screenshot src="/assets/images/wizard-02.webp" label="Fill it in like this (use YOUR name and email!)" />
+
+                <div class="my-5 rounded-[1rem] border border-[#fde68a]/60 bg-[#fffbeb] px-5 py-4 text-sm leading-7 text-slate-700">
+                  <span class="font-semibold text-[#92400e]">⭐ Wizard Tip: </span>
+                  Your username will be part of your webpage&rsquo;s address, so make it something you love! No spaces allowed — use dashes instead.
+                </div>
+
+                <Screenshot src="/assets/images/wizard-03.webp" label="You did it! This is your GitHub home page" emoji="🎉" />
+              </div>
+            </article>
+
+            <div class="my-6 text-center text-2xl tracking-[10px] text-slate-300">· · ·</div>
+
+            {/* ════════════════════════════════
+                STEP 2 — Code to Webpage
+            ════════════════════════════════ */}
+            <article
+              id="step-02"
+              class="mb-4 overflow-hidden rounded-[2rem] border bg-white shadow-[0_8px_40px_rgba(15,28,56,0.07)]"
+              style={`border-color:${blueBorder}`}
+            >
+              <div class="flex items-center gap-4 border-b px-6 py-5" style={`background:${blueDim};border-color:${blueBorder}`}>
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl font-heading text-lg font-semibold" style={`background:${blueDim};border:2px solid ${blueBorder};color:${blue}`}>02</div>
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-[0.22em]" style={`color:${blue}`}>Step 2 of 5</p>
+                  <h2 class="font-heading text-2xl font-semibold text-[#1B2D5B]">✨ Turn Your Code into a Webpage</h2>
+                </div>
+              </div>
+              <div class="p-6">
+                <p class="mb-4 text-sm leading-7 text-slate-600">
+                  Next, we&rsquo;re going to use a super cool tool called <strong style={`color:${blue}`}>Code to Webpage</strong> to turn your Python code into something the internet can show. It&rsquo;s like a magic translator! 🪄
+                </p>
+                <div class="mb-4 rounded-[1rem] px-5 py-4 text-sm leading-7 text-slate-700" style={`background:${blueDim};border-left:4px solid ${blue}`}>
+                  <span class="mr-2">🔮</span>
+                  <strong>Think of it like this:</strong> You wrote your spell in Python. Code to Webpage is like a magic scroll that reads your spell and rewrites it in a language the internet understands — called HTML!
+                </div>
+                <ol>
+                  <Instruction num={1} color={blue} bg={blueDim} border={blueBorder}>
+                    Go to <ExternalLink href="https://code-webpage.vercel.app">code-webpage.vercel.app</ExternalLink> — that&rsquo;s the Code to Webpage tool!
+                  </Instruction>
+                  <Instruction num={2} color={blue} bg={blueDim} border={blueBorder}>
+                    You&rsquo;ll see a big dark box. That&rsquo;s where your code goes!
+                  </Instruction>
+                  <Instruction num={3} color={blue} bg={blueDim} border={blueBorder}>
+                    Open your Python code from class. <strong>Select all of it</strong> (<Code>Ctrl+A</Code> or <Code>Cmd+A</Code>) and <strong>copy it</strong> (<Code>Ctrl+C</Code> or <Code>Cmd+C</Code>).
+                  </Instruction>
+                  <Instruction num={4} color={blue} bg={blueDim} border={blueBorder}>
+                    <strong>Click inside</strong> the dark box on the website, then <strong>paste</strong> your code (<Code>Ctrl+V</Code> or <Code>Cmd+V</Code>).
+                  </Instruction>
+                  <Instruction num={5} color={blue} bg={blueDim} border={blueBorder}>
+                    Click the big green <strong style={`color:${green}`}>&ldquo;Convert to HTML →&rdquo;</strong> button!
+                  </Instruction>
+                </ol>
+
+                <Screenshot src="/assets/images/wizard-04.webp" label="Paste your code in here" />
+
+                <ol>
+                  <Instruction num={6} color={blue} bg={blueDim} border={blueBorder}>
+                    Your HTML code will appear below. Now click <strong style={`color:${green}`}>&ldquo;Copy HTML&rdquo;</strong> — that arrow is pointing right at it!
+                  </Instruction>
+                </ol>
+
+                <Screenshot src="/assets/images/wizard-05.webp" label={'Click "Copy HTML" — the green button up there!'} />
+
+                <div class="my-5 rounded-[1rem] border border-[#fde68a]/60 bg-[#fffbeb] px-5 py-4 text-sm leading-7 text-slate-700">
+                  <span class="font-semibold text-[#92400e]">⭐ Wizard Tip: </span>
+                  Don&rsquo;t worry about what the HTML code means — the tool handled all that magic for you! Just make sure you copied it all.
+                </div>
+              </div>
+            </article>
+
+            <div class="my-6 text-center text-2xl tracking-[10px] text-slate-300">· · ·</div>
+
+            {/* ════════════════════════════════
+                STEP 3 — Create Repository
+            ════════════════════════════════ */}
+            <article
+              id="step-03"
+              class="mb-4 overflow-hidden rounded-[2rem] border bg-white shadow-[0_8px_40px_rgba(15,28,56,0.07)]"
+              style={`border-color:${purpleBorder}`}
+            >
+              <div class="flex items-center gap-4 border-b px-6 py-5" style={`background:${purpleDim};border-color:${purpleBorder}`}>
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl font-heading text-lg font-semibold" style={`background:${purpleDim};border:2px solid ${purpleBorder};color:${purple}`}>03</div>
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-[0.22em]" style={`color:${purple}`}>Step 3 of 5</p>
+                  <h2 class="font-heading text-2xl font-semibold text-[#1B2D5B]">🏰 Create Your Repository</h2>
+                </div>
+              </div>
+              <div class="p-6">
+                <p class="mb-4 text-sm leading-7 text-slate-600">
+                  Now we&rsquo;re going back to GitHub to create something called a <strong style={`color:${purple}`}>repository</strong> (say it like: <em>re-poz-it-or-ee</em>). This is the special folder where your webpage will live!
+                </p>
+                <div class="mb-4 rounded-[1rem] px-5 py-4 text-sm leading-7 text-slate-700" style={`background:${purpleDim};border-left:4px solid ${purple}`}>
+                  <span class="mr-2">🗃️</span>
+                  <strong>Think of it like this:</strong> A repository is like a magical backpack just for your project. It keeps everything together — your code, your webpage, everything — safe and organized in one place!
+                </div>
+                <ol>
+                  <Instruction num={1} color={purple} bg={purpleDim} border={purpleBorder}>
+                    Go back to <ExternalLink href="https://github.com">github.com</ExternalLink> and make sure you&rsquo;re logged in.
+                  </Instruction>
+                  <Instruction num={2} color={purple} bg={purpleDim} border={purpleBorder}>
+                    Look for the green <strong>&ldquo;Create repository&rdquo;</strong> button on the left side of your home page and click it.
+                  </Instruction>
+                </ol>
+
+                <Screenshot src="/assets/images/wizard-06.webp" label={'Click "Create repository" on your home page'} />
+
+                <ol>
+                  <Instruction num={3} color={purple} bg={purpleDim} border={purpleBorder}>
+                    In the <strong>&ldquo;Repository name&rdquo;</strong> box, type a name for your project — like <Code>my-project</Code>. No spaces!
+                  </Instruction>
+                  <Instruction num={4} color={purple} bg={purpleDim} border={purpleBorder}>
+                    Make sure <strong>&ldquo;Public&rdquo;</strong> is selected so people can visit your webpage.
+                  </Instruction>
+                  <Instruction num={5} color={purple} bg={purpleDim} border={purpleBorder}>
+                    Leave everything else alone and scroll down to click the green <strong style={`color:${purple}`}>&ldquo;Create repository&rdquo;</strong> button!
+                  </Instruction>
+                </ol>
+
+                <Screenshot src="/assets/images/wizard-07.webp" label="Fill in your repo name like this" />
+                <Screenshot src="/assets/images/wizard-08.webp" label="Your repository is created! It looks like this" emoji="🎉" />
+
+                <div class="my-5 rounded-[1rem] border border-[#fde68a]/60 bg-[#fffbeb] px-5 py-4 text-sm leading-7 text-slate-700">
+                  <span class="font-semibold text-[#92400e]">⭐ Wizard Tip: </span>
+                  See where it says <em>&ldquo;creating a new file&rdquo;</em> with the arrow? That&rsquo;s what we&rsquo;re clicking next!
+                </div>
+              </div>
+            </article>
+
+            <div class="my-6 text-center text-2xl tracking-[10px] text-slate-300">· · ·</div>
+
+            {/* ════════════════════════════════
+                STEP 4 — Add HTML Code
+            ════════════════════════════════ */}
+            <article
+              id="step-04"
+              class="mb-4 overflow-hidden rounded-[2rem] border bg-white shadow-[0_8px_40px_rgba(15,28,56,0.07)]"
+              style={`border-color:${pinkBorder}`}
+            >
+              <div class="flex items-center gap-4 border-b px-6 py-5" style={`background:${pinkDim};border-color:${pinkBorder}`}>
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl font-heading text-lg font-semibold" style={`background:${pinkDim};border:2px solid ${pinkBorder};color:${pink}`}>04</div>
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-[0.22em]" style={`color:${pink}`}>Step 4 of 5</p>
+                  <h2 class="font-heading text-2xl font-semibold text-[#1B2D5B]">📄 Add Your HTML Code</h2>
+                </div>
+              </div>
+              <div class="p-6">
+                <p class="mb-4 text-sm leading-7 text-slate-600">
+                  Your magical backpack (repository) is empty right now. Time to put your webpage code inside it! We&rsquo;re going to create a file called <strong style={`color:${pink}`}>index.html</strong> — that&rsquo;s the special name the internet uses to find your homepage.
+                </p>
+                <div class="mb-4 rounded-[1rem] px-5 py-4 text-sm leading-7 text-slate-700" style={`background:${pinkDim};border-left:4px solid ${pink}`}>
+                  <span class="mr-2">📖</span>
+                  <strong>Think of it like this:</strong> <Code>index.html</Code> is like the front door of your webpage. When someone visits your address on the internet, the browser opens this file first — just like opening the front door of a house!
+                </div>
+                <ol>
+                  <Instruction num={1} color={pink} bg={pinkDim} border={pinkBorder}>
+                    Click where it says <strong>&ldquo;creating a new file&rdquo;</strong> (the green arrow was pointing to it in the last screenshot).
+                  </Instruction>
+                  <Instruction num={2} color={pink} bg={pinkDim} border={pinkBorder}>
+                    At the top where it says the file name, type exactly: <Code>index.html</Code> — spelling counts here!
+                  </Instruction>
+                  <Instruction num={3} color={pink} bg={pinkDim} border={pinkBorder}>
+                    Click inside the big white/dark area below — that&rsquo;s the editor where you write the code.
+                  </Instruction>
+                  <Instruction num={4} color={pink} bg={pinkDim} border={pinkBorder}>
+                    <strong>Paste</strong> the HTML code you copied from Code to Webpage (<Code>Ctrl+V</Code> or <Code>Cmd+V</Code>).
+                  </Instruction>
+                </ol>
+
+                <Screenshot src="/assets/images/wizard-09.webp" label={'Name the file "index.html" and paste your code in'} />
+
+                <ol>
+                  <Instruction num={5} color={pink} bg={pinkDim} border={pinkBorder}>
+                    Click the green <strong style={`color:${pink}`}>&ldquo;Commit changes...&rdquo;</strong> button in the top right corner.
+                  </Instruction>
+                  <Instruction num={6} color={pink} bg={pinkDim} border={pinkBorder}>
+                    A little box will pop up. Just click the green <strong style={`color:${pink}`}>&ldquo;Commit changes&rdquo;</strong> button again.
+                  </Instruction>
+                </ol>
+
+                <Screenshot src="/assets/images/wizard-10.webp" label={'Click "Commit changes" to save your file!'} />
+                <Screenshot src="/assets/images/wizard-11.webp" label="Your file is saved! You should now see index.html in your repo" emoji="🎉" />
+
+                <div class="my-5 rounded-[1rem] border border-[#fde68a]/60 bg-[#fffbeb] px-5 py-4 text-sm leading-7 text-slate-700">
+                  <span class="font-semibold text-[#92400e]">⭐ Wizard Tip: </span>
+                  See the <strong>Settings</strong> tab at the top? That&rsquo;s where we&rsquo;re going next — the arrow is already pointing to it! 👆
+                </div>
+              </div>
+            </article>
+
+            <div class="my-6 text-center text-2xl tracking-[10px] text-slate-300">· · ·</div>
+
+            {/* ════════════════════════════════
+                STEP 5 — Go Live
+            ════════════════════════════════ */}
+            <article
+              id="step-05"
+              class="mb-4 overflow-hidden rounded-[2rem] border bg-white shadow-[0_8px_40px_rgba(15,28,56,0.07)]"
+              style={`border-color:${orangeBorder}`}
+            >
+              <div class="flex items-center gap-4 border-b px-6 py-5" style={`background:${orangeDim};border-color:${orangeBorder}`}>
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl font-heading text-lg font-semibold" style={`background:${orangeDim};border:2px solid ${orangeBorder};color:${orange}`}>05</div>
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-[0.22em]" style={`color:${orange}`}>Step 5 of 5</p>
+                  <h2 class="font-heading text-2xl font-semibold text-[#1B2D5B]">🌐 Go Live on the Internet!</h2>
+                </div>
+              </div>
+              <div class="p-6">
+                <p class="mb-4 text-sm leading-7 text-slate-600">
+                  This is the most exciting part! We&rsquo;re going to flip a switch called <strong style={`color:${orange}`}>GitHub Pages</strong> that turns your repository into a real live website that anyone can visit. Let&rsquo;s do it!
+                </p>
+                <div class="mb-4 rounded-[1rem] px-5 py-4 text-sm leading-7 text-slate-700" style={`background:${orangeDim};border-left:4px solid ${orange}`}>
+                  <span class="mr-2">💡</span>
+                  <strong>Think of it like this:</strong> Right now your webpage is like a drawing inside your backpack — only you can see it. GitHub Pages is like putting that drawing in a giant window for the whole neighbourhood to see. You&rsquo;re opening the curtains! 🪟
+                </div>
+                <ol>
+                  <Instruction num={1} color={orange} bg={orangeDim} border={orangeBorder}>
+                    Click the <strong>⚙️ Settings</strong> tab at the top of your repository page.
+                  </Instruction>
+                  <Instruction num={2} color={orange} bg={orangeDim} border={orangeBorder}>
+                    Scroll down the left menu and click <strong style={`color:${orange}`}>&ldquo;Pages&rdquo;</strong> — the arrow will show you!
+                  </Instruction>
+                </ol>
+
+                <Screenshot src="/assets/images/wizard-12.webp" label={'In Settings, find and click "Pages" on the left'} />
+
+                <ol>
+                  <Instruction num={3} color={orange} bg={orangeDim} border={orangeBorder}>
+                    Under <strong>&ldquo;Branch&rdquo;</strong>, click the dropdown that says <strong>&ldquo;None&rdquo;</strong> and choose <strong style={`color:${orange}`}>&ldquo;main&rdquo;</strong>.
+                  </Instruction>
+                </ol>
+
+                <Screenshot src="/assets/images/wizard-13.webp" label={'Click the dropdown and select "main"'} />
+
+                <ol>
+                  <Instruction num={4} color={orange} bg={orangeDim} border={orangeBorder}>
+                    Click the green <strong style={`color:${orange}`}>&ldquo;Save&rdquo;</strong> button!
+                  </Instruction>
+                </ol>
+
+                <Screenshot src="/assets/images/wizard-14.webp" label="Click Save — the arrow is pointing right at it!" />
+
+                <ol>
+                  <Instruction num={5} color={orange} bg={orangeDim} border={orangeBorder}>
+                    Wait about <strong>1–2 minutes</strong> then refresh the page. You&rsquo;ll see a message that says <em>&ldquo;Your site is live at...&rdquo;</em> 🎉
+                  </Instruction>
+                  <Instruction num={6} color={orange} bg={orangeDim} border={orangeBorder}>
+                    Click <strong style={`color:${orange}`}>&ldquo;Visit site&rdquo;</strong> to see your webpage on the real internet!
+                  </Instruction>
+                </ol>
+
+                <Screenshot src="/assets/images/wizard-15.webp" label={'You\'ll see this — your site is live! Click "Visit site"!'} emoji="🎉" />
+                <Screenshot src="/assets/images/wizard-16.webp" label="THIS is your webpage — live on the internet!" emoji="🌟" />
+
+                <div class="my-5 rounded-[1rem] border border-[#fde68a]/60 bg-[#fffbeb] px-5 py-4 text-sm leading-7 text-slate-700">
+                  <span class="font-semibold text-[#92400e]">⭐ Wizard Tip: </span>
+                  Your webpage address will look something like <Code>yourusername.github.io/your-repo-name</Code> — you can share it with anyone and they can visit it from anywhere in the world!
+                </div>
+              </div>
+            </article>
+
+            {/* Divider */}
+            <div class="my-12 text-center text-2xl tracking-[10px] text-slate-300">· · ·</div>
+
+            {/* Finish banner */}
+            <div class="relative overflow-hidden rounded-[2rem] bg-[#0d1630] p-8 sm:p-10 text-center">
+              <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center_top,rgba(0,201,127,0.08),transparent_60%)]" />
+              <span class="relative text-7xl inline-block mb-4">🏆</span>
+              <h2 class="relative font-heading text-3xl font-semibold text-[#00c97f] mb-4">
+                You&rsquo;re a Web Wizard Now!
+              </h2>
+              <p class="relative text-white/75 max-w-md mx-auto text-base leading-8">
+                You created a GitHub account, turned your Python code into HTML, set up a repository,
+                uploaded your file, and published it live on the internet. That&rsquo;s what real
+                developers do — and you just did it too! 🧙‍♂️⭐
+              </p>
+            </div>
+
+            {/* Interactive checklist */}
+            <Checklist items={checklist} />
+
+            {/* What next */}
+            <div class="mt-12 rounded-[2rem] border border-[#2D8EFF]/20 bg-[#eef4ff] p-6 sm:p-8">
+              <div class="flex items-start gap-4">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#2D8EFF]/15">
+                  <Zap class="h-5 w-5 text-[#2D8EFF]" />
+                </div>
+                <div>
+                  <h3 class="font-heading text-xl font-semibold text-[#1B2D5B]">What to do next?</h3>
+                  <ul class="mt-3 space-y-2 text-sm text-slate-700 leading-7">
+                    {[
+                      "Share your live link with your family and friends!",
+                      "Try editing your code and uploading a new version.",
+                      "Ask your Coding Buds teacher about learning HTML and CSS to make your page look amazing.",
+                      "Build your very own personal website from scratch in our Web Development course!",
+                    ].map((item) => (
+                      <li  class="flex items-start gap-2">
+                        <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#2D8EFF]" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* CTA */}
+            <div class="mt-12 rounded-[2rem] bg-[#0d1630] p-8 text-white">
+              <p class="text-sm font-semibold uppercase tracking-[0.25em] text-[#FFD600]">Ready for more?</p>
+              <h3 class="mt-3 font-heading text-3xl font-semibold leading-tight">
+                Take your coding to the next level with Coding Buds.
+              </h3>
+              <p class="mt-4 text-sm leading-7 text-white/75">
+                From Scratch to Python, Web Development to Java — we have a course for every young
+                coder. Book a free trial today, no commitment required.
+              </p>
+              <a
+                href="/#contact"
+                class="mt-6 inline-flex items-center gap-2 rounded-full bg-[#E8511A] px-6 py-3 font-semibold text-white transition hover:bg-[#cf4514]"
+              >
+                Book a Free Trial
+                <ArrowRight class="h-4 w-4" />
+              </a>
+            </div>
+
+            {/* Credits */}
+            <div class="mt-8 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+              <span>Made with 💚 for <strong class="text-[#E8511A]">Coding Buds</strong> · Happy coding, wizard! 🧙‍♂️✨</span>
+              <span>Page by <span class="font-semibold text-slate-500">Pavan Sankiliraj</span></span>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ── RELATED POSTS ── */}
+      <section class="section-shell pt-0">
+        <div class="container-shell">
+          <h2 class="font-heading text-3xl font-semibold text-[#1B2D5B]">More Articles</h2>
+          <div class="mt-8 grid gap-6 md:grid-cols-3">
+            {relatedPosts.map((p) => (
+              <a
+                
+                href={`/blogs/${p.slug}`}
+                class="card group overflow-hidden transition hover:-translate-y-1"
+              >
+                <div class="p-5">
+                  <span class="inline-block rounded-full bg-[#eef4ff] px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#1B2D5B]">
+                    {p.category}
+                  </span>
+                  <h3 class="mt-3 font-heading text-lg font-semibold leading-tight text-[#1B2D5B]">{p.title}</h3>
+                  <p class="mt-2 text-sm leading-6 text-slate-500">{p.excerpt}</p>
+                  <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#E8511A]">
+                    Read Article <ArrowRight class="h-3.5 w-3.5" />
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+</Base>

@@ -1,0 +1,8 @@
+---
+interface Props { num: number; color: string; bg: string; border: string }
+const { num, color, bg, border } = Astro.props;
+---
+<li class="flex items-start gap-4 border-b border-slate-100 py-3 text-sm leading-7 last:border-b-0">
+  <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-bold" style={`background:${bg};border:1.5px solid ${border};color:${color}`}>{num}</span>
+  <span><slot /></span>
+</li>

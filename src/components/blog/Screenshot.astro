@@ -1,0 +1,9 @@
+---
+import Img from "@/components/Img.astro";
+interface Props { src: string; label: string; emoji?: string }
+const { src, label, emoji = "📸" } = Astro.props;
+---
+<figure class="my-5 overflow-hidden rounded-2xl border border-slate-200">
+  <figcaption class="flex items-center gap-2 border-b border-slate-100 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-500"><span class="text-base">{emoji}</span>{label}</figcaption>
+  <Img src={src} alt={label} class="block h-auto w-full" sizes="(min-width: 768px) 720px, 100vw" />
+</figure>

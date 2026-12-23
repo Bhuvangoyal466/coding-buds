@@ -1,0 +1,50 @@
+---
+import Base from "@/layouts/Base.astro";
+import Img from "@/components/Img.astro";
+import Cta from "@/components/course/Cta.astro";
+import PostCards from "@/components/blog/PostCards.astro";
+import { blogPosts, type BlogPost } from "@/lib/site-data";
+import { site } from "@/lib/site";
+
+export function getStaticPaths() {
+  // The web wizard tutorial has its own hand-built page.
+  return blogPosts.filter((p) => p.slug !== "put-your-webpage-on-the-internet").map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+interface Props { post: BlogPost }
+const { post } = Astro.props;
+const related = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+const date = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric" }).format(new Date(post.date));
+const schema = [{ "@type": "BlogPosting", headline: post.title, description: post.excerpt, datePublished: post.date, author: { "@id": `${site.url}/#organization` }, publisher: { "@id": `${site.url}/#organization` } }];
+---
+<Base title={`${post.title} | Coding Buds`} description={post.excerpt} schema={schema}>
+  <section class="night text-white">
+    <div class="container-shell max-w-4xl! py-12">
+      <a href="/blogs" class="btn btn-ghost py-2!">Back to Blogs</a>
+      <p class="eyebrow eyebrow-light mt-8">{post.category}</p>
+      <h1 class="text-4xl font-bold leading-none sm:text-6xl">{post.title}</h1>
+      <p class="mt-5 text-lg leading-8 text-white/80">{post.excerpt}</p>
+      <p class="mt-6 text-sm text-white/65">{date}, {post.readTime}, by Coding Buds</p>
+    </div>
+  </section>
+  <article class="section-shell">
+    <div class="container-shell max-w-3xl!">
+      <Img src={post.image} alt={post.imageAlt} class="mb-10 max-h-112 w-full rounded-3xl object-cover" sizes="(min-width: 768px) 720px, 100vw" priority />
+      <div class="space-y-6 leading-8 text-slate-700">
+        {post.body.map((b) =>
+          b.type === "heading" ? <h2 class="pt-4 text-3xl font-bold text-navy">{b.text}</h2>
+          : b.type === "subheading" ? <h3 class="pt-2 text-2xl font-bold text-navy">{b.text}</h3>
+          : b.type === "list" ? <ul class="space-y-2">{b.items.map((i) => <li class="flex gap-3"><span class="mt-3 h-2 w-2 shrink-0 rounded-sm bg-orange"></span>{i}</li>)}</ul>
+          : b.type === "callout" ? <p class="rounded-2xl border border-blue/20 bg-soft px-6 py-5 font-medium text-navy">{b.text}</p>
+          : <p>{b.text}</p>
+        )}
+      </div>
+    </div>
+  </article>
+  <section class="section-shell pt-0!">
+    <div class="container-shell">
+      <h2 class="h2 mb-8 text-navy">More Articles</h2>
+      <PostCards posts={related} />
+    </div>
+  </section>
+  <Cta title="Book a free trial class for your child today." text="No commitment required. See how we make coding fun and structured for children aged 6–14." />
+</Base>
