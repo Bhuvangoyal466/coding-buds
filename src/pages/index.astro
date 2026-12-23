@@ -1,4 +1,35 @@
 ---
 import Base from "@/layouts/Base.astro";
+import Hero from "@/components/home/Hero.astro";
+import Categories from "@/components/home/Categories.astro";
+import About from "@/components/home/About.astro";
+import Courses from "@/components/home/Courses.astro";
+import Showcase from "@/components/home/Showcase.astro";
+import Stats from "@/components/home/Stats.astro";
+import Testimonials from "@/components/home/Testimonials.astro";
+import Contact from "@/components/home/Contact.astro";
+import Faq from "@/components/home/Faq.astro";
+import PostCards from "@/components/blog/PostCards.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import { blogPosts, faqs } from "@/lib/site-data";
+
+const schema = [{ "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }];
 ---
-<Base><h1 class="container-shell section-shell text-4xl">Homepage arrives in part 2.</h1></Base>
+<Base schema={schema}>
+  <Hero />
+  <Categories />
+  <About />
+  <Courses />
+  <Showcase />
+  <Stats />
+  <Testimonials />
+  <Contact />
+  <Faq />
+  <section id="blog" class="section-shell pt-0!">
+    <div class="container-shell">
+      <SectionHeading eyebrow="Latest Articles" title="Educational blog posts" description="Practical guides written for parents, with honest answers about coding education." />
+      <div class="mt-10"><PostCards posts={blogPosts.slice(0, 3)} /></div>
+      <div class="mt-10 text-center"><a href="/blogs" class="btn btn-primary">View All Blogs</a></div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,18 @@
+---
+import { CheckCircle2 } from "@lucide/astro";
+import Img from "@/components/Img.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+---
+<section id="about" class="section-shell bg-white">
+  <div class="container-shell grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+    <div data-reveal><Img src="/assets/images/about-banner.jpg" alt="Coding Buds founder teaching programming to children" class="h-96 w-full rounded-3xl object-cover lg:h-[34rem]" /></div>
+    <div>
+      <SectionHeading eyebrow="About Us" title="10+ years of global coding education experience" description="Founded by Anjali Singla, a Computer Science Engineer and coding mentor, CodingBuds has taught 1000+ students across India, the UK, USA, Australia and the UAE. Every class is live and hands-on — never pre-recorded — with personal attention in 1:1 sessions or small groups of maximum 4." />
+      <ul class="mt-8 divide-y divide-slate-200 border-y border-slate-200" data-reveal>
+        {["1:1 and small group classes (maximum 4)", "Interactive project-based learning", "Global teaching experience"].map((p) => (
+          <li class="flex items-center gap-4 py-4 font-medium"><CheckCircle2 class="h-5 w-5 shrink-0 text-orange" />{p}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+---
+// "Projects Completed" is hidden until Anjali confirms a number: add { label, end, suffix } here.
+const stats = [
+  { label: "Students", end: 1000, suffix: "+" },
+  { label: "Parent rating", end: 4.9, suffix: "★" },
+  { label: "Years of experience", end: 10, suffix: "+" },
+];
+---
+<section class="pb-16 lg:pb-24">
+  <dl class="container-shell grid gap-px overflow-hidden text-center sm:grid-cols-3">
+    {stats.map((s) => (
+      <div class="flex flex-col-reverse border-t-4 border-navy bg-white px-4 py-8" data-reveal>
+        <dt class="mt-1 text-sm font-semibold text-slate-500">{s.label}</dt>
+        <dd class="font-heading text-6xl font-bold tabular-nums text-navy"><span data-count={s.end}>{s.end}</span><span class="text-orange">{s.suffix}</span></dd>
+      </div>
+    ))}
+  </dl>
+</section>
+<script>
+  // The real number is in the HTML; counting up is only decoration.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const el = e.target as HTMLElement;
+      const end = Number(el.dataset.count);
+      const decimals = Number.isInteger(end) ? 0 : 1;
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const p = Math.min((t - t0) / 1200, 1);
+        el.textContent = (end * (1 - (1 - p) ** 3)).toFixed(decimals);
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }), { threshold: 0.6 });
+    document.querySelectorAll("[data-count]").forEach((el) => el.tagName === "SPAN" && io.observe(el));
+  }
+</script>

@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 
-const files = import.meta.glob<{ default: ImageMetadata }>("../assets/images/*.{webp,jpg,jpeg,png}", { eager: true });
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/images/*.{webp,jpg,jpeg,png,svg}", { eager: true });
 
 interface Props { src: string; alt: string; class?: string; sizes?: string; priority?: boolean }
 const { src, alt, class: cls, sizes = "(min-width: 1024px) 50vw, 100vw", priority = false } = Astro.props;

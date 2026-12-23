@@ -1,0 +1,168 @@
+---
+import { ChevronDown, Mail, Search, Send } from "@lucide/astro";
+import BrandIcon from "@/components/BrandIcon.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import { site } from "@/lib/site";
+
+const options = [["scratch", "Scratch"], ["python", "Python"], ["web", "Web Development"], ["java", "Java"], ["ai", "Beginner AI"], ["robotics", "Robotics"]];
+---
+<section id="contact" class="section-shell bg-white">
+  <div class="container-shell">
+    <SectionHeading eyebrow="Contact Us" title="Book your free trial coding class today" description="Ready to give your child a head start? Book a free trial class and see how we make coding fun and engaging." />
+    <div class="mt-10 grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+      <div class="night rounded-3xl p-7 text-white sm:p-9">
+        <p class="eyebrow eyebrow-light">Get Started Today</p>
+        <h3 class="text-4xl font-bold leading-none">Live classes that keep children curious, confident and building.</h3>
+        <p class="mt-5 text-sm leading-7 text-white/75">Choose a class and we will help your child start at the right level.</p>
+        <div class="mt-8 space-y-3 text-sm">
+          <a href={site.whatsapp} class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 hover:bg-white/10"><BrandIcon name="whatsapp" class="h-5 w-5 text-sun" />{site.phone}</a>
+          <a href={`mailto:${site.email}`} class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 hover:bg-white/10"><Mail class="h-5 w-5 text-sun" />{site.email}</a>
+        </div>
+        <div class="mt-6 flex gap-3">
+          <a href={site.instagram} class="btn btn-ghost px-4! py-2!"><BrandIcon name="instagram" />Instagram</a>
+          <a href={site.linkedin} class="btn btn-ghost px-4! py-2!"><BrandIcon name="linkedinin" />LinkedIn</a>
+        </div>
+      </div>
+
+      <form id="contact-form" novalidate class="space-y-5">
+        <div class="grid gap-5 sm:grid-cols-2">
+          <label class="space-y-1.5"><span class="text-sm font-medium">Your Name</span><input class="field" name="name" type="text" required minlength="2" autocomplete="name" /></label>
+          <label class="space-y-1.5"><span class="text-sm font-medium">Your Email</span><input class="field" name="email" type="email" required autocomplete="email" /></label>
+          <label class="space-y-1.5"><span class="text-sm font-medium">Child's Age</span><input class="field" name="child_age" type="text" required inputmode="numeric" maxlength="2" /></label>
+          <label class="space-y-1.5"><span class="text-sm font-medium">Course Interested</span>
+            <select class="field" name="course_interest" required>
+              <option value="">Select a course</option>
+              {options.map(([v, l]) => <option value={v}>{l}</option>)}
+            </select>
+          </label>
+        </div>
+        <div>
+          <span class="text-sm font-medium" id="phone-label">Phone Number</span>
+          <div class="mt-1.5 grid gap-3 sm:grid-cols-[minmax(0,15rem)_1fr]">
+            <div class="relative" id="country-picker">
+              <button type="button" id="country-button" aria-expanded="false" class="field flex items-center gap-3 text-left">
+                <img id="country-flag" src="https://flagcdn.com/w40/in.png" alt="" width="24" height="16" class="h-4 w-6 rounded-sm object-cover" />
+                <span id="country-name" class="flex-1 truncate">India (+91)</span>
+                <ChevronDown class="h-4 w-4 text-slate-500" />
+              </button>
+              <div id="country-panel" hidden class="absolute left-0 top-[calc(100%+0.5rem)] z-20 w-full min-w-64 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
+                <div class="flex items-center gap-2 border-b border-slate-200 px-3 py-2.5"><Search class="h-4 w-4 text-slate-400" /><input id="country-search" type="text" placeholder="Search country..." aria-label="Search country" class="w-full text-sm outline-none" /></div>
+                <div id="country-list" class="max-h-64 overflow-y-auto"></div>
+              </div>
+            </div>
+            <input class="field" name="phone" type="tel" required inputmode="numeric" maxlength="15" placeholder="Phone number" autocomplete="tel-national" aria-labelledby="phone-label" />
+          </div>
+        </div>
+        <label class="block space-y-1.5"><span class="text-sm font-medium">Your Message</span><textarea class="field" name="message" rows="4" required minlength="10" placeholder="Ask your query..."></textarea></label>
+        <button type="submit" class="btn btn-primary w-full py-4! disabled:cursor-not-allowed disabled:opacity-70"><span data-label>Book a Free Trial</span><Send class="h-4 w-4" /></button>
+        <div id="contact-status" role="status" class="space-y-3"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { countries } from "@/lib/countries";
+  import { sendLead } from "@/lib/send-lead";
+  import { site } from "@/lib/site";
+
+  type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+  const form = document.getElementById("contact-form") as HTMLFormElement;
+  const field = (n: string) => form.elements.namedItem(n) as Field;
+  const home = countries.find((c) => c.code === "IN") ?? countries[0];
+  let country = home;
+
+  const panel = document.getElementById("country-panel")!;
+  const toggle = document.getElementById("country-button")!;
+  const search = document.getElementById("country-search") as HTMLInputElement;
+  const list = document.getElementById("country-list")!;
+  const setOpen = (open: boolean) => { panel.hidden = !open; toggle.setAttribute("aria-expanded", String(open)); };
+
+  function choose(c: typeof home) {
+    country = c;
+    (document.getElementById("country-flag") as HTMLImageElement).src = c.flag;
+    document.getElementById("country-name")!.textContent = `${c.name} (${c.dialCode})`;
+    setOpen(false);
+  }
+
+  function renderCountries() {
+    const q = search.value.trim().toLowerCase();
+    list.replaceChildren(...countries
+      .filter((c) => !q || [c.name, c.dialCode, c.code].some((v) => v.toLowerCase().includes(q)))
+      .map((c) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm hover:bg-soft";
+        const img = Object.assign(new Image(24, 16), { src: c.flag, alt: "", loading: "lazy", className: "h-4 w-6 rounded-sm object-cover" });
+        const name = Object.assign(document.createElement("span"), { textContent: c.name, className: "flex-1" });
+        const dial = Object.assign(document.createElement("span"), { textContent: c.dialCode, className: "text-slate-500" });
+        b.append(img, name, dial);
+        b.addEventListener("click", () => { search.value = ""; choose(c); toggle.focus(); });
+        return b;
+      }));
+  }
+  toggle.addEventListener("click", () => { setOpen(panel.hidden); if (!panel.hidden) { renderCountries(); search.focus(); } });
+  search.addEventListener("input", renderCountries);
+  search.addEventListener("keydown", (e) => { if (e.key === "Enter") e.preventDefault(); });
+  document.addEventListener("mousedown", (e) => { if (!document.getElementById("country-picker")!.contains(e.target as Node)) setOpen(false); });
+  document.getElementById("country-picker")!.addEventListener("keydown", (e) => { if (e.key === "Escape") { setOpen(false); toggle.focus(); } });
+
+  // Same validation rules as the previous site.
+  const rules: [string, (v: string) => string][] = [
+    ["name", (v) => (!v ? "Your name is required." : v.length < 2 ? "Your name must be at least 2 characters long." : "")],
+    ["email", (v) => (!v ? "Your email is required." : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "Please enter a valid email address." : "")],
+    ["child_age", (v) => (!v ? "Child's age is required." : !/^(?:[1-9]|1[0-8])$/.test(v) ? "Please enter a valid age between 1 and 18." : "")],
+    ["course_interest", (v) => (!v ? "Course interest is required." : "")],
+    ["phone", (v) => (!v ? "Phone number is required." : !/^\d{7,15}$/.test(v) ? "Please enter a valid phone number (7-15 digits)." : "")],
+    ["message", (v) => (!v ? "Your message is required." : v.length < 10 ? "Your message must be at least 10 characters long." : "")],
+  ];
+
+  form.addEventListener("input", (e) => {
+    const el = e.target as Field;
+    if (!el.name) return;
+    el.setCustomValidity("");
+    if (el.name === "child_age") el.value = el.value.replace(/\D/g, "").slice(0, 2);
+    if (el.name === "phone") el.value = el.value.replace(/\D/g, "").slice(0, 15);
+  });
+
+  const status = document.getElementById("contact-status")!;
+  const button = form.querySelector<HTMLButtonElement>("[type=submit]")!;
+  const label = button.querySelector("[data-label]")!;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const values: Record<string, string> = {};
+    for (const [name, check] of rules) {
+      const el = field(name);
+      values[name] = el.value.trim();
+      const problem = check(values[name]);
+      el.setCustomValidity(problem);
+      if (problem) { el.reportValidity(); return; }
+    }
+    button.disabled = true;
+    label.textContent = "Sending...";
+    status.replaceChildren();
+    const note = (ok: boolean, text: string) => Object.assign(document.createElement("p"), { textContent: text, className: `rounded-xl px-4 py-3 text-sm ${ok ? "bg-emerald-50 text-emerald-800" : "bg-red-50 text-red-700"}` });
+    const whatsapp = () => Object.assign(document.createElement("a"), { href: site.whatsapp, target: "_blank", rel: "noreferrer", textContent: "Confirm on WhatsApp", className: "btn w-full bg-[#128c4a] text-white hover:bg-[#0f7a40]" });
+    try {
+      await sendLead({
+        name: values.name,
+        email: values.email,
+        phone: `${country.dialCode} ${values.phone}`,
+        child_age: values.child_age,
+        course_interest: values.course_interest,
+        message: values.message,
+        country: `${country.name} (${country.dialCode})`,
+      });
+      status.replaceChildren(note(true, "Thank you. Your free trial request has been sent successfully."), whatsapp());
+      form.reset();
+      choose(home);
+      search.value = "";
+    } catch {
+      status.replaceChildren(note(false, "We could not send your request right now. Please try again or use WhatsApp."), whatsapp());
+    } finally {
+      button.disabled = false;
+      label.textContent = "Book a Free Trial";
+    }
+  });
+</script>

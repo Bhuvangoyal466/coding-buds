@@ -1,0 +1,95 @@
+---
+import { courses } from "@/lib/courses";
+---
+<div id="quiz" class="card overflow-hidden border-t-4! border-t-orange! p-6 sm:p-9" data-courses={JSON.stringify(courses)}>
+  <div data-view="intro" class="text-center">
+    <h3 class="text-3xl font-bold text-navy sm:text-4xl">Not sure which course to pick?</h3>
+    <p class="mx-auto mt-3 max-w-md leading-7 text-slate-600">Answer 5 quick questions and we'll suggest the Coding Buds course that fits your child.</p>
+    <button type="button" data-start class="btn btn-primary mt-6">Start the Quiz</button>
+    <p class="mt-3 text-xs text-slate-500">5 questions, about 1 minute</p>
+  </div>
+  <div data-view="question" hidden>
+    <p class="text-sm font-semibold text-orange" data-count></p>
+    <div class="mt-2 h-2 overflow-hidden rounded-full bg-slate-100"><div data-bar class="h-full bg-orange transition-all duration-500"></div></div>
+    <h3 data-question tabindex="-1" class="mt-6 text-3xl font-bold text-navy outline-none"></h3>
+    <div data-options class="mt-5 grid gap-3"></div>
+    <button type="button" data-back class="mt-4 text-sm font-medium text-slate-500 hover:text-navy">Back</button>
+  </div>
+  <div data-view="result" hidden aria-live="polite" class="text-center">
+    <p class="text-sm font-semibold text-orange">Your child's match</p>
+    <h3 data-name tabindex="-1" class="mt-1 text-4xl font-bold text-navy outline-none"></h3>
+    <p data-meta class="mt-1 text-sm font-semibold text-slate-500"></p>
+    <p data-summary class="mx-auto mt-4 max-w-md leading-7 text-slate-600"></p>
+    <ul data-highlights class="mt-4 space-y-1 text-sm"></ul>
+    <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+      <a href="#contact" data-book class="btn btn-primary">Book a Free Trial</a>
+      <button type="button" data-reset class="btn btn-outline">Retake Quiz</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import type { Course, CourseId } from "@/lib/courses";
+  type Option = [emoji: string, label: string, value: CourseId];
+  const questions: [string, Option[]][] = [
+    ["What sounds most fun to your child?", [["🎮", "Making games and solving puzzles", "python"], ["🌐", "Designing cool websites", "web"], ["🧩", "Drag-and-drop block coding", "scratch"], ["☕", "Building programs with real code", "java"], ["🤖", "Finding out how smart apps think", "ai"]]],
+    ["How old is your child?", [["🌱", "6 – 9 years old", "scratch"], ["📚", "10 – 11 years old", "python"], ["🚀", "12 – 14 years old", "web"]]],
+    ["Which describes your child best?", [["👶", "Total beginner, never coded before", "scratch"], ["🌱", "Has tried a little, wants more", "python"], ["📗", "Comfortable with the basics", "web"], ["🔥", "Wants a real challenge", "java"]]],
+    ["What should they build first?", [["🎪", "A game or animation", "scratch"], ["🐍", "A mini app or quiz game", "python"], ["🌐", "A personal website", "web"], ["☕", "A real software project", "java"], ["🤖", "A project that learns from examples", "ai"]]],
+    ["Pick their superpower", [["🎨", "Creativity and storytelling", "scratch"], ["🧠", "Logic and problem-solving", "python"], ["✨", "Making things look amazing", "web"], ["⚙️", "Engineering big systems", "java"], ["🔍", "Asking how things work", "ai"]]],
+  ];
+  const root = document.getElementById("quiz")!;
+  const courses: Course[] = JSON.parse(root.dataset.courses!);
+  const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  let answers: CourseId[] = [];
+  let busy = false;
+  const show = (view: string) => root.querySelectorAll<HTMLElement>("[data-view]").forEach((v) => (v.hidden = v.dataset.view !== view));
+
+  function render(focus = true) {
+    const [text, options] = questions[answers.length];
+    $("[data-count]").textContent = `Question ${answers.length + 1} of ${questions.length}`;
+    $("[data-bar]").style.width = `${((answers.length + 1) / questions.length) * 100}%`;
+    $("[data-question]").textContent = text;
+    $("[data-back]").hidden = !answers.length;
+    $("[data-options]").replaceChildren(...options.map(([emoji, label, value]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "flex items-center gap-4 rounded-xl border border-slate-200 px-5 py-3.5 text-left text-sm font-medium transition hover:translate-x-1 hover:border-navy hover:bg-soft aria-pressed:border-orange aria-pressed:bg-orange/10";
+      b.textContent = `${emoji}  ${label}`;
+      b.addEventListener("click", () => {
+        if (busy) return;
+        busy = true;
+        b.setAttribute("aria-pressed", "true");
+        setTimeout(() => { busy = false; answers.push(value); answers.length < questions.length ? render() : finish(); }, 300);
+      });
+      return b;
+    }));
+    show("question");
+    if (focus) $("[data-question]").focus({ preventScroll: true });
+  }
+
+  function finish() {
+    const score = new Map<CourseId, number>(courses.map((c) => [c.id, 0]));
+    answers.forEach((a) => score.set(a, score.get(a)! + 1));
+    // Ages 6-9 only have Scratch; never recommend a 10+ course to them.
+    const id = answers[1] === "scratch" ? "scratch" : [...score].reduce((a, b) => (b[1] > a[1] ? b : a))[0];
+    const c = courses.find((x) => x.id === id)!;
+    $("[data-name]").textContent = c.name;
+    $("[data-meta]").textContent = `Ages ${c.ages}, ${c.level.toLowerCase()}`;
+    $("[data-summary]").textContent = c.summary;
+    $("[data-highlights]").replaceChildren(...c.highlights.map((h) => Object.assign(document.createElement("li"), { textContent: h })));
+    $("[data-book]").dataset.course = c.id;
+    show("result");
+    $("[data-name]").focus({ preventScroll: true });
+  }
+
+  $("[data-start]").addEventListener("click", () => { answers = []; render(); });
+  $("[data-reset]").addEventListener("click", () => { answers = []; show("intro"); });
+  $("[data-back]").addEventListener("click", () => { answers.pop(); render(); });
+  // "Book a Free Trial" from a course card or quiz result preselects that course in the form.
+  document.addEventListener("click", (e) => {
+    const id = (e.target as Element).closest<HTMLElement>("[data-course]")?.dataset.course;
+    const select = document.querySelector<HTMLSelectElement>("#contact-form [name=course_interest]");
+    if (id && select) select.value = id;
+  });
+</script>
