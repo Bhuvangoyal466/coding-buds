@@ -1,0 +1,52 @@
+---
+import { ChevronLeft, ChevronRight } from "@lucide/astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import { testimonials } from "@/lib/site-data";
+---
+<section id="testimonials" class="night section-shell text-white">
+  <div class="container-shell">
+    <SectionHeading tone="light" eyebrow="Testimonials" title="What parents say about our coding classes" description="Feedback from families who wanted a structured, engaging and child-friendly path into programming." />
+    <ul id="slides" tabindex="0" aria-label="Parent testimonials" class="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 [scrollbar-width:none]">
+      {testimonials.map((t) => (
+        <li class="flex w-[88%] shrink-0 snap-start flex-col rounded-3xl border border-white/10 bg-white/5 p-7 sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)]">
+          <blockquote class="flex-1 text-lg leading-8 text-white/90">“{t.quote}”</blockquote>
+          <div class="mt-6 flex items-center gap-3">
+            <span class="grid h-11 w-11 place-items-center rounded-full bg-orange font-semibold" aria-hidden="true">{t.avatar}</span>
+            <p><span class="block font-heading text-xl font-bold">{t.name}</span><span class="text-sm text-white/65">{t.role}</span></p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <div class="mt-6 flex items-center justify-between">
+      <button type="button" data-step="-1" aria-label="Previous testimonial" class="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/10 hover:bg-white/20"><ChevronLeft class="h-5 w-5" /></button>
+      <div class="flex gap-2">
+        {testimonials.map((_, i) => <button type="button" data-dot={i} aria-label={`Go to testimonial ${i + 1}`} class="h-2.5 w-3 rounded-full bg-white/30 transition-all aria-[current=true]:w-9 aria-[current=true]:bg-sun" aria-current={i === 0 ? "true" : undefined} />)}
+      </div>
+      <button type="button" data-step="1" aria-label="Next testimonial" class="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/10 hover:bg-white/20"><ChevronRight class="h-5 w-5" /></button>
+    </div>
+  </div>
+</section>
+<script>
+  const section = document.getElementById("testimonials")!;
+  const list = document.getElementById("slides")!;
+  const slides = [...list.children] as HTMLElement[];
+  const dots = section.querySelectorAll<HTMLButtonElement>("[data-dot]");
+  let index = 0;
+  const go = (i: number) => {
+    index = (i + slides.length) % slides.length;
+    list.scrollTo({ left: slides[index].offsetLeft - slides[0].offsetLeft });
+    dots.forEach((d, n) => (n === index ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")));
+  };
+  // With several cards in view the list cannot scroll past its end, so wrap from there.
+  const atEnd = () => list.scrollLeft + list.clientWidth >= list.scrollWidth - 4;
+  const next = () => go(atEnd() ? 0 : index + 1);
+  dots.forEach((d) => d.addEventListener("click", () => go(Number(d.dataset.dot))));
+  section.querySelectorAll<HTMLButtonElement>("[data-step]").forEach((b) => b.addEventListener("click", () => (b.dataset.step === "1" ? next() : go(index - 1))));
+  let paused = false, visible = false;
+  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(section);
+  for (const [on, off] of [["pointerenter", "pointerleave"], ["focusin", "focusout"]]) {
+    section.addEventListener(on, () => (paused = true));
+    section.addEventListener(off, () => (paused = false));
+  }
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => { if (!paused && visible) next(); }, 5000);
+</script>

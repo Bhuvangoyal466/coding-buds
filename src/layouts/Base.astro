@@ -1,0 +1,71 @@
+---
+import "@/styles/global.css";
+import Nav from "@/components/Nav.astro";
+import Footer from "@/components/Footer.astro";
+import BackToTop from "@/components/BackToTop.astro";
+import TrialDrawer from "@/components/TrialDrawer.astro";
+import { site } from "@/lib/site";
+
+interface Props { title?: string; description?: string; image?: string; schema?: object[] }
+const {
+  title = site.title,
+  description = site.description,
+  image = "/assets/images/kids-coding-1.webp",
+  schema = [],
+} = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, "").replace(/(.)\/$/, "$1").replace(/\/index$/, "/");
+const canonical = new URL(path, site.url).href;
+const ogImage = new URL(image, site.url).href;
+const logo = `${site.url}/assets/images/Updated%20logo.jpeg`;
+
+const graph = [
+  {
+    "@type": "Organization",
+    "@id": `${site.url}/#organization`,
+    name: site.name,
+    url: `${site.url}/`,
+    logo,
+    sameAs: [site.instagram, site.facebook, site.linkedin],
+    contactPoint: { "@type": "ContactPoint", telephone: "+91-77175-22189", contactType: "customer service", availableLanguage: ["English"] },
+  },
+  { "@type": "WebSite", "@id": `${site.url}/#website`, url: `${site.url}/`, name: site.name, publisher: { "@id": `${site.url}/#organization` } },
+  ...schema,
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1B2D5B" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/assets/images/Updated%20logo.jpeg" />
+    <link rel="apple-touch-icon" href="/assets/images/Updated%20logo.jpeg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")} />
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
+    <Nav />
+    <main id="main"><slot /></main>
+    <Footer />
+    <BackToTop />
+    <TrialDrawer />
+    <script>
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }),
+        { rootMargin: "0px 0px -8% 0px" },
+      );
+      document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

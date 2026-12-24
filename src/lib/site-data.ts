@@ -1,35 +1,3 @@
-export type NavItem = {
-  label: string;
-  href: string;
-};
-
-export type CategoryItem = {
-  title: string;
-  description: string;
-  badge: string;
-  accent: string;
-  image: string;
-  imageAlt: string;
-};
-
-export type CourseItem = {
-  title: string;
-  description: string;
-  badge: string;
-  sessions: string;
-  rating: string;
-  image: string;
-  imageAlt: string;
-  highlights: string[];
-};
-
-export type StatItem = {
-  label: string;
-  end: number;
-  suffix: string;
-  tone: string;
-};
-
 export type TestimonialItem = {
   name: string;
   role: string;
@@ -62,115 +30,6 @@ export type BlogPost = {
   paragraphs: string[]; // kept for backward compat
   body: BodyBlock[];
 };
-
-export const siteConfig = {
-  name: "Coding Buds",
-  shortName: "Coding Buds",
-  description: "Fun and personalized coding classes for kids and teens aged 6-16.",
-  phone: "+91 77175 22189",
-  phoneHref: "tel:+917717522189",
-  whatsappHref: "https://wa.me/917717522189",
-  email: "codingbuds7@gmail.com",
-  emailHref: "mailto:codingbuds7@gmail.com",
-  instagram: "https://instagram.com/coding_buds",
-  facebook: "https://www.facebook.com/profile.php?id=61571017679574",
-  linkedin: "https://www.linkedin.com/company/codingbuds/",
-};
-
-export const navItems: NavItem[] = [
-  { label: "Home", href: "/#home" },
-  { label: "About", href: "/#about" },
-  { label: "Courses", href: "/#courses" },
-  { label: "Testimonials", href: "/#testimonials" },
-  { label: "FAQ", href: "/#faq" },
-  { label: "Blogs", href: "/blogs" },
-  { label: "Contact", href: "/#contact" },
-];
-
-export const categories: CategoryItem[] = [
-  {
-    title: "Scratch Programming for Kids (Ages 6-10)",
-    description: "Build games and animations with visual programming blocks and drag and drop components.",
-    badge: "Beginner Level",
-    accent: "from-[#46c47d] to-[#1f8b57]",
-    image: "/assets/images/category-1.svg",
-    imageAlt: "Scratch programming icon",
-  },
-  {
-    title: "Python Programming for Teens (Ages 8-16)",
-    description: "Code real apps, mini-games, and AI basics with a professional programming language.",
-    badge: "Intermediate",
-    accent: "from-[#ff6a7b] to-[#d93464]",
-    image: "/assets/images/category-2.svg",
-    imageAlt: "Python programming icon",
-  },
-  {
-    title: "Web Development Course",
-    description: "Learn HTML, CSS, and JavaScript to build personal websites, portfolios, and interactive web apps.",
-    badge: "All Ages",
-    accent: "from-[#4c7cff] to-[#1f4ad7]",
-    image: "/assets/images/category-3.svg",
-    imageAlt: "Web development icon",
-  },
-  {
-    title: "Java Programming Course",
-    description: "Object-oriented programming, logic building, and computer science fundamentals for students.",
-    badge: "Intermediate",
-    accent: "from-[#f5c64e] to-[#f28b1d]",
-    image: "/assets/images/category-4.svg",
-    imageAlt: "Java programming icon",
-  },
-];
-
-export const courses: CourseItem[] = [
-  {
-    title: "Scratch Programming & Game Development for Kids",
-    description: "Build games, animations, and interactive stories while learning visual coding foundations.",
-    badge: "Beginner",
-    sessions: "48 Sessions Total",
-    rating: "4.9 Rating",
-    image: "/assets/images/scratch-game.webp",
-    imageAlt: "Scratch programming course for kids",
-    highlights: ["AI basics", "IoT projects", "STEM activities"],
-  },
-  {
-    title: "Python Programming for Teens - Apps, Games & AI Basics",
-    description: "Move from block coding to text-based programming with apps, mini-games, and practical AI concepts.",
-    badge: "Intermediate",
-    sessions: "48 Sessions Total",
-    rating: "5.0 Rating",
-    image: "/assets/images/python-class.webp",
-    imageAlt: "Python programming course for teens",
-    highlights: ["Data science", "Algorithms", "Mathematical computing"],
-  },
-  {
-    title: "Web Development Course - HTML, CSS, JavaScript for Kids",
-    description: "Create responsive websites and digital portfolio projects with a clean modern frontend workflow.",
-    badge: "Intermediate",
-    sessions: "48 Sessions Total",
-    rating: "4.8 Rating",
-    image: "/assets/images/web-development.webp",
-    imageAlt: "Web development course for kids",
-    highlights: ["Responsive design", "API integration", "Portfolio projects"],
-  },
-  {
-    title: "Java Coding Adventures for Kids & Teens",
-    description: "Strengthen logic building and object-oriented thinking with a language used widely in computer science.",
-    badge: "Intermediate",
-    sessions: "48 Sessions Total",
-    rating: "4.8 Rating",
-    image: "/assets/images/java.webp",
-    imageAlt: "Java programming course for students",
-    highlights: ["OOP design", "Problem solving", "CS fundamentals"],
-  },
-];
-
-export const stats: StatItem[] = [
-  { label: "Students", end: 600, suffix: "+", tone: "from-[#46c47d] to-[#1f8b57]" },
-  { label: "Projects Completed", end: 200, suffix: "+", tone: "from-[#ff6a7b] to-[#d93464]" },
-  { label: "Parent Satisfaction", end: 100, suffix: "%", tone: "from-[#9278ff] to-[#5640dd]" },
-  { label: "Years of Experience", end: 10, suffix: "+", tone: "from-[#f5c64e] to-[#f28b1d]" },
-];
 
 export const testimonials: TestimonialItem[] = [
   {
@@ -212,30 +71,12 @@ export const testimonials: TestimonialItem[] = [
 ];
 
 export const faqs: FaqItem[] = [
-  {
-    question: "What age groups do you teach?",
-    answer: "We teach kids and teens aged 6-16. We have age-appropriate courses: Scratch for kids 6-10, Python for teens 11-16, and Web Development for all ages.",
-  },
-  {
-    question: "Do you offer both 1:1 and group classes?",
-    answer: "Yes. We offer both 1:1 personalized classes and small group sessions based on your preference. Both options are designed for quality learning.",
-  },
-  {
-    question: "What equipment does my child need?",
-    answer: "Your child needs a computer or laptop with an internet connection. We guide you through all free software setup steps.",
-  },
-  {
-    question: "How long is each class and course?",
-    answer: "Each class is 60 minutes long. Course duration varies: Scratch, Python, Web Development, and Java all follow structured session plans with flexible scheduling.",
-  },
-  {
-    question: "What will my child learn and create?",
-    answer: "Students create real projects: games in Scratch, apps and mini-games in Python, and websites with HTML, CSS, and JavaScript.",
-  },
-  {
-    question: "Can I try a free trial class?",
-    answer: "Absolutely. We offer a free trial class so you can experience our teaching methodology before committing to the full course.",
-  },
+  { question: "What age groups do you teach?", answer: "We teach children aged 6–14. Scratch is for ages 6–10. Python, Web Development, Java and Beginner AI are for ages 10–14." },
+  { question: "Do you offer both 1:1 and group classes?", answer: "Yes. Choose 1:1 classes or a small group of maximum 4 children. Every class is live, never pre-recorded." },
+  { question: "What equipment does my child need?", answer: "A computer or laptop with an internet connection. We guide you through all the free software setup steps." },
+  { question: "How long is each class and course?", answer: "Each class is 60 minutes long. Courses follow structured session plans with flexible scheduling." },
+  { question: "What will my child learn and create?", answer: "Real projects: games and stories in Scratch, apps and games in Python, websites with HTML, CSS and JavaScript, programs in Java, and beginner AI projects." },
+  { question: "Can I try a free trial class?", answer: "Yes. The free trial class lets you see how we teach before you commit to a full course." },
 ];
 
 export const blogPosts: BlogPost[] = [
@@ -250,7 +91,7 @@ export const blogPosts: BlogPost[] = [
   teaser:
     "You already wrote the code. Now it's time to share it with the world! Follow five wizard steps to publish your project live on the internet using GitHub Pages — for free.",
   excerpt:
-    "A step-by-step wizard tutorial for kids and teens to convert their Python code into a live webpage using GitHub Pages. No experience needed — just follow the magic!",
+    "A step-by-step wizard tutorial for children aged 6–14 to convert their Python code into a live webpage using GitHub Pages. No experience needed — just follow the magic!",
   paragraphs: [
     "Turn your Python code into a real live webpage that anyone in the world can visit.",
     "Using GitHub Pages, publishing your first website is completely free and takes less than 20 minutes.",
@@ -328,13 +169,13 @@ export const blogPosts: BlogPost[] = [
     image: "/assets/images/scratch-game.webp",
     imageAlt: "Getting started with Scratch programming",
     teaser: "Is 6 really old enough to start coding? Spoiler: yes — and Scratch is exactly why. Here's what your child can build in their very first session.",
-    excerpt: "Scratch is the perfect introduction to coding for children. This visual programming language uses colourful blocks instead of complex text — making it ideal for ages 6 to 12.",
+    excerpt: "Scratch is the perfect introduction to coding for children. This visual programming language uses colourful blocks instead of complex text — making it ideal for ages 6 to 10.",
     paragraphs: [
       "Scratch helps children develop logical thinking, problem-solving skills, and creativity while building games, animations, and interactive stories.",
-      "It is especially useful for ages 6-12 because the interface keeps the focus on ideas rather than syntax.",
+      "It is especially useful for ages 6-10 because the interface keeps the focus on ideas rather than syntax.",
     ],
     body: [
-      { type: "paragraph", text: "Every child who learns to code starts somewhere. For most kids aged 6 to 12, Scratch is that starting point — and for good reason. Created by MIT, Scratch replaces intimidating lines of text with colourful, drag-and-drop blocks that snap together like puzzle pieces. Your child is essentially coding before they even realise it." },
+      { type: "paragraph", text: "Every child who learns to code starts somewhere. For most kids aged 6 to 10, Scratch is that starting point — and for good reason. Created by MIT, Scratch replaces intimidating lines of text with colourful, drag-and-drop blocks that snap together like puzzle pieces. Your child is essentially coding before they even realise it." },
       { type: "heading", text: "Why Scratch is the Perfect First Step" },
       { type: "paragraph", text: "Traditional programming languages like Python or JavaScript require children to remember exact spelling, punctuation, and structure. One missing semicolon and nothing works. For a 7-year-old, that frustration can kill the love of coding before it even begins." },
       { type: "paragraph", text: "Scratch removes that barrier entirely. Children see instant results: a sprite dances, a sound plays, a story unfolds. This immediate feedback loop is incredibly motivating and builds genuine confidence." },
@@ -368,7 +209,7 @@ export const blogPosts: BlogPost[] = [
       { type: "paragraph", text: "At Coding Buds, we assess each child individually during a free trial class. Some 6-year-olds are ready to zoom ahead; some 9-year-olds benefit from starting with the absolute basics. There is no wrong pace — only the pace that works for your child." },
       { type: "heading", text: "What Comes After Scratch?" },
       { type: "paragraph", text: "Scratch is a beginning, not a destination. Once children are comfortable with its concepts — typically after a structured course — they are well prepared to move into Python, where the same logical thinking applies but with real text-based code." },
-      { type: "paragraph", text: "Many of our students make this transition between ages 9 and 12, and the Scratch foundation makes Python feel familiar rather than daunting. The jump is smaller than parents expect." },
+      { type: "paragraph", text: "Many of our students make this transition around age 10, and the Scratch foundation makes Python feel familiar rather than daunting. The jump is smaller than parents expect." },
       { type: "callout", text: "At Coding Buds, our Scratch course is 48 sessions long and designed to genuinely challenge children at every stage — not just keep them entertained. By the end, they have a portfolio of projects they built themselves." },
     ],
   },
@@ -381,7 +222,7 @@ export const blogPosts: BlogPost[] = [
     image: "/assets/images/python-class.webp",
     imageAlt: "Python programming for young minds",
     teaser: "Google, NASA, and Instagram all run on Python. So why aren't more kids learning it? We break down why it's the smartest second step after Scratch.",
-    excerpt: "Python's simple syntax and powerful capabilities make it an ideal first text-based programming language for kids and teens aged 8 and above.",
+    excerpt: "Python's simple syntax and powerful capabilities make it an ideal first text-based programming language for children aged 10 and above.",
     paragraphs: [
       "Discover why Python is used by companies like Google, Netflix, and Instagram, and how your child can start building applications, games, and AI projects with it.",
       "Python is a strong bridge from visual coding into real-world software development.",
@@ -411,7 +252,7 @@ export const blogPosts: BlogPost[] = [
       { type: "paragraph", text: "Parents frequently tell us their child started approaching school problems differently after a few months of Python. The habit of breaking a problem into steps, testing solutions, and debugging calmly transfers directly into maths, science, and even writing assignments." },
       { type: "callout", text: "One of our parents told us: 'My son used to give up the moment something was hard. After six months of Python, he debugs his homework the way he debugs his code — methodically, without panic.' That is the real value of learning to code." },
       { type: "heading", text: "The Right Age to Start Python" },
-      { type: "paragraph", text: "We generally recommend Python from age 8 onwards, though children who have completed a Scratch course are often ready earlier. The key is comfort with reading and basic arithmetic — Python involves both." },
+      { type: "paragraph", text: "We generally recommend Python from age 10, though children who have completed a Scratch course are often ready earlier. The key is comfort with reading and basic arithmetic — Python involves both." },
       { type: "paragraph", text: "There is no upper limit. We teach Python to teenagers preparing for school computer science exams, to students building college application projects, and to children who simply want to see what they can create." },
       { type: "heading", text: "How Our Python Course Works" },
       { type: "paragraph", text: "Our Python course runs across 48 structured sessions. We start with the absolute basics and gradually build to more complex projects. Children are never thrown in the deep end — each concept is introduced when they are genuinely ready for it." },
@@ -571,7 +412,7 @@ export const blogPosts: BlogPost[] = [
     ],
     body: [
       { type: "paragraph", text: "A quick search for 'coding classes for kids' returns hundreds of options. Apps, YouTube channels, online platforms, local tutors, and structured courses all compete for your attention. How do you choose? And how do you avoid wasting money on something your child disengages from after three sessions?" },
-      { type: "paragraph", text: "Here is what actually matters — based on what we have observed in 600+ students over a decade of teaching children to code." },
+      { type: "paragraph", text: "Here is what actually matters — based on what we have observed in 1000+ students over a decade of teaching children to code." },
       { type: "heading", text: "1. Age-Appropriate Curriculum" },
       { type: "paragraph", text: "The single most common mistake parents make is choosing a course that is pitched at the wrong level. A 7-year-old attempting JavaScript will struggle and lose confidence. A 14-year-old doing basic Scratch will be bored within two sessions." },
       { type: "paragraph", text: "Look for a course that has been specifically designed for your child's age and prior experience. The best providers will assess your child before recommending a starting point — not just assign them to a cohort based on age alone." },
@@ -585,7 +426,7 @@ export const blogPosts: BlogPost[] = [
         "Can the child take what they learn and apply it independently?",
       ]},
       { type: "heading", text: "3. Class Size and Personalisation" },
-      { type: "paragraph", text: "There is a significant difference between a 1:1 class, a small group of 3-5, and a class of 20. Larger classes are cheaper, but children receive far less individual feedback and are more likely to fall behind without anyone noticing." },
+      { type: "paragraph", text: "There is a significant difference between a 1:1 class, a small group of 2-4, and a class of 20. Larger classes are cheaper, but children receive far less individual feedback and are more likely to fall behind without anyone noticing." },
       { type: "paragraph", text: "For children who are just starting out, or who have specific learning needs, 1:1 instruction is almost always worth the investment. The pace, content, and projects can all be tailored to exactly what your child needs." },
       { type: "callout", text: "At Coding Buds, we offer both 1:1 and small group sessions. We find that children who start 1:1 build confidence faster, while group learners benefit from the social motivation of coding alongside peers. Both work — it depends on your child's personality." },
       { type: "heading", text: "4. Instructor Quality" },

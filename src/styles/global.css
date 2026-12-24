@@ -1,0 +1,57 @@
+@import "@fontsource/league-spartan/600.css";
+@import "@fontsource/league-spartan/700.css";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #1b2d5b;
+  --color-night: #0d1630;
+  --color-blue: #2d8eff;
+  --color-orange: #e8511a;
+  --color-orange-dark: #c94310;
+  --color-sun: #ffd600;
+  --color-mist: #f4f7fb;
+  --color-soft: #eef4ff;
+  --font-heading: "League Spartan", system-ui, sans-serif;
+  --font-sans: "Poppins", system-ui, sans-serif;
+  --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Native cross-page transitions: no JavaScript, ignored by browsers without support. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  html { scroll-behavior: smooth; }
+}
+
+@layer base {
+  body { @apply bg-mist font-sans text-slate-700 antialiased; }
+  h1, h2, h3, h4 { @apply font-heading; text-wrap: balance; }
+  [id] { scroll-margin-top: 5rem; }
+  :focus-visible { outline: 3px solid var(--color-blue); outline-offset: 2px; }
+  ::selection { background: rgb(232 81 26 / 0.2); }
+  button { cursor: pointer; }
+}
+
+@layer components {
+  .container-shell { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .section-shell { @apply py-16 lg:py-24; }
+  .eyebrow { @apply mb-2 text-sm font-semibold text-orange; }
+  .eyebrow-light { @apply text-sun; }
+  .h2 { @apply text-4xl font-bold leading-[1.02] tracking-tight sm:text-5xl; }
+  .card { @apply rounded-2xl border border-slate-200/80 bg-white; }
+  .lift { @apply transition duration-300 ease-snap hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgb(27_45_91/0.35)]; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition duration-200 ease-snap active:scale-[0.97]; }
+  .btn-primary { @apply bg-orange text-white hover:-translate-y-0.5 hover:bg-orange-dark hover:shadow-[0_14px_30px_-10px_rgb(232_81_26/0.6)]; }
+  .btn-ghost { @apply border border-white/20 bg-white/10 text-white hover:bg-white/20; }
+  .btn-outline { @apply border border-slate-300 bg-white text-navy hover:border-navy; }
+  .night { background: radial-gradient(90% 70% at 85% 0%, rgb(45 142 255 / 0.22), transparent 60%), var(--color-night); }
+  .field { @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-orange focus:ring-4 focus:ring-orange/15; }
+}
+
+/* Scroll reveal. Content stays visible without JavaScript or with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] { opacity: 0; translate: 0 18px; transition: opacity 0.55s var(--ease-snap), translate 0.55s var(--ease-snap); }
+  .js [data-reveal].is-in { opacity: 1; translate: 0 0; }
+}

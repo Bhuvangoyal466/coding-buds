@@ -1,5 +1,7 @@
-<!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
+# Coding Buds website
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
-<!-- END:nextjs-agent-rules -->
+Astro 7 static site with Tailwind CSS v4. No React: interactivity is small vanilla scripts inside components.
+
+- `npm run dev`, `npm run build` (output in `dist/`)
+- Shared facts (ages, stats, contact links) live in `src/lib/site.ts`. Change them there.
+- Images live in `src/assets/images` and are optimised at build time through `components/Img.astro`.

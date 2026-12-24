@@ -1,0 +1,62 @@
+---
+import { Menu, X } from "@lucide/astro";
+import Img from "@/components/Img.astro";
+import { navItems } from "@/lib/site";
+const path = Astro.url.pathname;
+const current = path.startsWith("/blogs") ? "blogs" : path.startsWith("/courses") ? "courses" : "home";
+---
+<header class="sticky top-0 z-50 border-b border-white/10 bg-night/90 text-white backdrop-blur-lg [view-transition-name:site-header]">
+  <div class="container-shell flex h-18 items-center justify-between gap-4">
+    <a href="/#home" class="flex items-center gap-3">
+      <Img src="/assets/images/Updated logo.jpeg" alt="Coding Buds logo" class="h-12 w-12 rounded-full bg-white object-cover p-0.5" sizes="48px" priority />
+      <span class="font-heading text-xl font-bold max-sm:sr-only">Coding Buds</span>
+    </a>
+    <nav aria-label="Main" class="hidden items-center gap-1 text-sm lg:flex">
+      {navItems.map((item) => (
+        <a href={item.href} data-nav={item.id} class:list={["rounded-full px-3.5 py-2 text-white/75 transition hover:text-white aria-[current=true]:bg-white aria-[current=true]:text-navy"]} aria-current={item.id === current ? "true" : undefined}>{item.label}</a>
+      ))}
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="/#contact" class="btn btn-primary py-2.5! max-[420px]:px-4!">Book a Free Trial</a>
+      <button type="button" id="menu-open" aria-label="Open navigation menu" class="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/10 lg:hidden"><Menu class="h-5 w-5" /></button>
+    </div>
+  </div>
+</header>
+
+<dialog id="menu" aria-label="Menu" class="drawer m-0 ml-auto h-dvh max-h-none w-[min(88vw,22rem)] bg-night p-6 text-white backdrop:bg-black/60">
+  <div class="mb-6 flex items-center justify-between">
+    <span class="font-heading text-2xl font-bold">Menu</span>
+    <button type="button" data-menu-close aria-label="Close navigation menu" class="grid h-11 w-11 place-items-center rounded-full bg-white/10"><X class="h-5 w-5" /></button>
+  </div>
+  <nav aria-label="Mobile" class="flex flex-col gap-2">
+    {navItems.map((item) => <a href={item.href} data-menu-close class="rounded-xl border border-white/10 bg-white/5 px-5 py-3.5 font-semibold transition hover:bg-white/15">{item.label}</a>)}
+  </nav>
+  <a href="/#contact" data-menu-close class="btn btn-primary mt-6 w-full">Book a Free Trial Class</a>
+</dialog>
+
+<style>
+  .drawer { translate: 100% 0; transition: translate 0.35s var(--ease-snap), display 0.35s allow-discrete, overlay 0.35s allow-discrete; }
+  .drawer[open] { translate: 0 0; }
+  @starting-style { .drawer[open] { translate: 100% 0; } }
+  :global(html:has(dialog[open])) { overflow: hidden; }
+</style>
+
+<script>
+  const menu = document.getElementById("menu") as HTMLDialogElement;
+  document.getElementById("menu-open")?.addEventListener("click", () => menu.showModal());
+  menu.addEventListener("click", (e) => {
+    if (e.target === menu || (e.target as Element).closest("[data-menu-close]")) menu.close();
+  });
+
+  if (location.pathname === "/") {
+    const links = document.querySelectorAll<HTMLAnchorElement>("[data-nav]");
+    const spy = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.find((e) => e.isIntersecting);
+        if (hit) links.forEach((a) => a.toggleAttribute("aria-current", false) || (a.dataset.nav === hit.target.id && a.setAttribute("aria-current", "true")));
+      },
+      { rootMargin: "-40% 0px -55% 0px" },
+    );
+    links.forEach((a) => { const s = document.getElementById(a.dataset.nav!); if (s) spy.observe(s); });
+  }
+</script>

@@ -1,0 +1,5 @@
+---
+interface Props { href: string }
+const { href } = Astro.props;
+---
+<a href={href} target="_blank" rel="noreferrer" class="font-bold text-blue underline underline-offset-2 hover:text-navy"><slot /></a>
